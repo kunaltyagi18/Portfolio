@@ -11,7 +11,7 @@ import styles from './approach.module.css';
 
 const media = '/media/approach';
 const frameAngles = [0, 72, 144, 216, 288];
-const reelSize = '(max-width: 680px) 75vw, (max-width: 1000px) 48vw, 505px';
+const reelSize = '(max-width: 680px) min(68vw, 300px), (max-width: 1000px) 48vw, 505px';
 // Camera registration measured on the reference's 520 px reel crop.
 const projection = { centerX: 293, centerY: 263, xx: 186, xy: -14, yx: 5, yy: 231, px: .103, py: -.004 };
 

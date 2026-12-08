@@ -1495,6 +1495,7 @@ img {
     --content-gap: 42px;
   }
   .header-inner {
+    position: relative;
     height: 90px;
   }
   .desktop-nav,
@@ -1504,25 +1505,50 @@ img {
   .menu-toggle {
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 6px;
     background: var(--accent);
     color: white;
   }
   .mobile-nav:not([hidden]) {
     display: grid;
-    background: var(--accent);
-    padding: 9px 15px 13px;
+    position: absolute;
+    inset-block-start: calc(100% + 1px);
+    inset-inline-end: 15px;
+    width: min(232px, calc(100% - 30px));
+    max-height: calc(100svh - 100px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    border: 1px solid #ffffff24;
+    border-radius: 12px;
+    background: #181112;
+    box-shadow: 0 16px 30px #0008;
   }
-  .mobile-nav a {
+  .mobile-nav a:not(.action) {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 9px 6px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 650;
   }
-  .mobile-nav a:hover {
-    color: black;
+  .mobile-nav a:not(.action):is(:hover, :focus-visible) {
+    background: #382022;
+  }
+  .mobile-nav .action {
+    justify-content: space-between;
+    min-height: 44px;
+    margin-top: 6px;
+    padding-inline: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .hero .action:focus-visible,
+  .mobile-nav .action:focus-visible {
+    color: #120c0d;
   }
   h1 {
     font-size: 38px;
@@ -1616,12 +1642,20 @@ img {
     padding-inline: 17px;
     font-size: 15px;
   }
+  .header-inner {
+    height: 74px;
+  }
+  .mobile-nav:not([hidden]) {
+    max-height: calc(100svh - 84px);
+  }
   .hero {
-    padding: clamp(96px, 14svh, 140px) 0 clamp(16px, 5svh, 50px);
+    display: grid;
+    align-content: center;
+    padding: clamp(92px, 11svh, 124px) 0 clamp(18px, 8svh, 68px);
   }
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+    gap: clamp(16px, 4svh, 34px);
     min-height: 0;
   }
   .hero h1 {
@@ -1635,17 +1669,17 @@ img {
     margin-top: 11px;
   }
   .hero-actions {
-    margin-top: 28px;
-    gap: 7px 14px;
+    margin-top: 23px;
+    gap: 7px 12px;
   }
   .hero-visual {
-    --poster-height: clamp(125px, 30svh, 260px);
-    width: min(100%, 285px);
-    justify-self: end;
+    --poster-height: clamp(160px, min(63vw, 34svh), 290px);
+    width: min(100%, 420px);
+    justify-self: center;
   }
   .hero-visual picture {
     left: 50%;
-    width: min(120%, calc(var(--poster-height) * 1.59));
+    width: min(112%, calc(var(--poster-height) * 1.53));
   }
   .hero-camera-stage::after {
     --hero-scrim-direction: linear-gradient(180deg, #090607f7, #090607ed calc(var(--hero-copy-bottom, 46%) - 50px), #090607c2 var(--hero-copy-bottom, 46%), transparent calc(var(--hero-copy-bottom, 46%) + 110px));
@@ -1771,6 +1805,24 @@ img {
   h1 {
     font-size: 23px;
   }
+  .hero-actions {
+    column-gap: 9px;
+  }
+  .hero-actions .action {
+    gap: 6px;
+    padding-inline: 9px;
+    font-size: 12px;
+  }
+  .hero-actions .action svg {
+    width: 16px;
+  }
+  .hero-trailer-icon {
+    width: 27px;
+  }
+  .hero-actions .trailer-link {
+    gap: 6px;
+    font-size: 12px;
+  }
   .dialog-projects button {
     grid-template-columns: 75px minmax(0, 1fr) auto;
     gap: 9px;
@@ -1784,6 +1836,17 @@ img {
   }
   .hero h1 {
     line-height: 1.34;
+  }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero {
+    min-height: calc(100svh - clamp(36px, 10svh, 88px));
+    align-content: start;
+    padding-block: clamp(88px, 11.5svh, 104px) 18px;
+  }
+  .pin-spacer:has(> .hero) {
+    background: linear-gradient(90deg, #232323, #090607 48%, #290b0e);
   }
 }
 
@@ -1808,7 +1871,7 @@ img {
     margin-top: 17px;
   }
   .hero-visual {
-    --poster-height: clamp(108px, 22svh, 165px);
+    --poster-height: clamp(122px, 26svh, 178px);
   }
 }
 

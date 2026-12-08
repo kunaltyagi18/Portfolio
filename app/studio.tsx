@@ -63,6 +63,8 @@ const publicFilms = projects.flatMap((project, index) => project.href ? [index] 
 
 export function Studio() {
   const root = useRef<HTMLDivElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [modal, setModal] = useState<PortfolioModal | null>(null);
   useMotion(root);
@@ -70,10 +72,19 @@ export function Studio() {
   useEffect(() => {
     if (!menuOpen) return;
     const close = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setMenuOpen(false);
     };
     window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
+    window.addEventListener('pointerdown', closeOutside);
+    return () => {
+      window.removeEventListener('keydown', close);
+      window.removeEventListener('pointerdown', closeOutside);
+    };
   }, [menuOpen]);
 
   const showProject = (index: number) => setModal({ kind: 'project', index });
@@ -93,7 +104,7 @@ export function Studio() {
         </span>
       </div>
 
-      <header className="site-header">
+      <header className="site-header" ref={header}>
         <div className="shell header-inner flex items-center justify-between">
           <Brand />
           <nav aria-label="Main navigation" className="desktop-nav">
@@ -109,27 +120,31 @@ export function Studio() {
           <button
             className="menu-toggle"
             type="button"
+            ref={menuButton}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? <X size={23} /> : <Menu size={23} />}
           </button>
-        </div>
-        <nav
-          aria-label="Mobile navigation"
-          id="mobile-nav"
-          className="mobile-nav"
-          hidden={!menuOpen}
-        >
-          {navigation.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setMenuOpen(false)}>
-              {label}
-              <ArrowUpRight size={18} />
+          <nav
+            aria-label="Mobile navigation"
+            id="mobile-nav"
+            className="mobile-nav"
+            hidden={!menuOpen}
+          >
+            {navigation.map(([label, href]) => (
+              <a key={href} href={href} onClick={() => setMenuOpen(false)}>
+                {label}
+              </a>
+            ))}
+            <a className="action" href="#work" onClick={() => setMenuOpen(false)}>
+              <span>Explore the Work</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-          ))}
-        </nav>
+          </nav>
+        </div>
       </header>
 
       <main id="main">
