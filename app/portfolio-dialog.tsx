@@ -1,15 +1,17 @@
 'use client';
 
-import { ArrowLeft, ArrowRight, Copy, Play, X } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { contactEmail, process, projects, services } from './content';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { InquiryForm } from './contact';
+import { process, projects, services } from './content';
 import { ActionLink, Eyebrow, FilmImage } from './portfolio-ui';
+import { ProjectGallery, ProjectPoster } from './project-content';
 
 export type PortfolioModal =
   | { kind: 'project'; index: number }
   | { kind: 'collection'; title: string; indexes: readonly number[] }
   | { kind: 'approach' }
-  | { kind: 'contact'; email?: string };
+  | { kind: 'contact' };
 
 export function PortfolioDialog({
   current,
@@ -56,32 +58,19 @@ export function PortfolioDialog({
         </button>
         {project && current?.kind === 'project' && (
           <>
-            <div className="dialog-image">
-              <a
-                className="video-poster"
-                href={project.trailer ?? project.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Watch ${project.title}${project.trailer ? ' trailer' : ''} on Vimeo`}
-              >
-                <FilmImage
-                  name={project.image}
-                  sizes="(max-width: 680px) 90vw, 740px"
-                />
-                <span className="round-action play-mark">
-                  <Play size={23} />
-                </span>
-              </a>
-            </div>
+            <ProjectPoster project={project} />
             <div className="dialog-copy">
               <Eyebrow>{project.type}</Eyebrow>
               <h2 id="dialog-title">{project.title}</h2>
               <p>{project.text}</p>
-              <div className="dialog-actions">
-                <ActionLink href={project.href} external>
-                  {project.sourceLabel ?? 'Watch on Vimeo'}
-                </ActionLink>
-              </div>
+              {project.href && (
+                <div className="dialog-actions">
+                  <ActionLink href={project.href} external>
+                    {project.sourceLabel ?? 'Watch on Vimeo'}
+                  </ActionLink>
+                </div>
+              )}
+              <ProjectGallery gallery={project.gallery} />
               <div className="dialog-controls">
                 <button
                   type="button"
@@ -154,101 +143,14 @@ export function PortfolioDialog({
             </ol>
           </div>
         )}
-        {current?.kind === 'contact' && <Inquiry email={current.email} />}
+        {current?.kind === 'contact' && (
+          <div className="dialog-copy dialog-section">
+            <Eyebrow>Project inquiry</Eyebrow>
+            <h2 id="dialog-title">Tell Vinayak about it</h2>
+            <InquiryForm />
+          </div>
+        )}
       </div>
     </dialog>
-  );
-}
-
-function Inquiry({ email }: { email?: string }) {
-  const [draft, setDraft] = useState('');
-  const [copyStatus, setCopyStatus] = useState('');
-  const draftField = useRef<HTMLTextAreaElement>(null);
-
-  function prepareInquiry(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    setDraft(
-      `Name: ${fields.get('name')}\nEmail: ${fields.get('email')}\nProject type: ${fields.get('type')}\n\n${fields.get('brief')}`,
-    );
-  }
-
-  async function copyDraft() {
-    try {
-      await navigator.clipboard.writeText(draft);
-      setCopyStatus('Copied to clipboard.');
-    } catch {
-      draftField.current?.select();
-      setCopyStatus('Draft selected. Copy it with your keyboard.');
-    }
-  }
-
-  return (
-    <div className="dialog-copy dialog-section inquiry">
-      <Eyebrow>Project inquiry</Eyebrow>
-      <h2 id="dialog-title">Tell Vinayak about it</h2>
-      {draft ? (
-        <div className="inquiry-result">
-          <label htmlFor="draft">
-            Open the draft in your email app or copy it.
-          </label>
-          <textarea
-            id="draft"
-            ref={draftField}
-            rows={7}
-            readOnly
-            value={draft}
-          />
-          <div className="dialog-actions">
-            <ActionLink
-              href={`mailto:${contactEmail}?subject=Project%20inquiry&body=${encodeURIComponent(draft)}`}
-            >
-              Open email draft
-            </ActionLink>
-            <button
-              type="button"
-              className="action action-ghost"
-              onClick={copyDraft}
-            >
-              Copy inquiry <Copy size={16} />
-            </button>
-          </div>
-          <p role="status">{copyStatus}</p>
-        </div>
-      ) : (
-        <form onSubmit={prepareInquiry}>
-          <label>
-            Your name
-            <input name="name" autoComplete="name" required />
-          </label>
-          <label>
-            Email address
-            <input
-              name="email"
-              type="email"
-              autoComplete="email"
-              defaultValue={email}
-              required
-            />
-          </label>
-          <label>
-            Project type
-            <select name="type" defaultValue="Film direction">
-              <option>Film direction</option>
-              <option>Creative production</option>
-              <option>Editing &amp; motion</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label>
-            What are you planning?
-            <textarea name="brief" rows={4} required />
-          </label>
-          <button type="submit" className="action">
-            Prepare inquiry <ArrowRight size={18} />
-          </button>
-        </form>
-      )}
-    </div>
   );
 }

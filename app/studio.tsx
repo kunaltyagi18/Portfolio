@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   Asterisk,
@@ -13,16 +15,15 @@ import {
   Menu,
   MoveUpRight,
   Play,
-  Send,
   Sparkles,
   Video,
   X,
   Youtube,
 } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { ContactSection } from './contact';
 import {
   contactEmail,
-  credits,
   navigation,
   portfolio,
   press,
@@ -32,7 +33,10 @@ import {
   spaces,
   storyTrailer,
 } from './content';
+import { FeaturedCollections } from './featured-collections';
+import { FilmSpotlight } from './film-spotlight';
 import { HeroCameraPoster, HeroCameraStage } from './hero-camera';
+import { ProductionFAQ } from './home-additions';
 import { PortfolioDialog, type PortfolioModal } from './portfolio-dialog';
 import {
   ActionButton,
@@ -43,7 +47,7 @@ import {
   FilmImage,
   SectionTitle,
 } from './portfolio-ui';
-import { QuoteCarousel } from './quote-carousel';
+import { StoryTeam } from './story-team';
 import { useMotion } from './use-motion';
 
 const ticker = [
@@ -53,9 +57,14 @@ const ticker = [
   'Fashion and brand campaigns',
   'Short films and stories',
 ];
-const showcase = [1, 3, 2, 0, 5];
-const spotlight = [0, 1, 4];
-const allProjects = projects.map((_, index) => index);
+const showcase = [
+  { project: 2, layer: 3, summary: 'A brand film directed and edited by Vinayak Vyas.' },
+  { project: 1, layer: 1, summary: 'A fashion film for Vibha Amit.' },
+  { project: 0, layer: 4, summary: 'An experimental short told through colour, water and fire.' },
+  { project: 3, layer: 2, summary: 'A film for Edrio’s 2022 summer campaign.' },
+  { project: 5, layer: 5, summary: 'An artist-led music video directed by Vinayak Vyas.' },
+];
+const publicFilms = projects.flatMap((project, index) => project.href ? [index] : []);
 
 export function Studio() {
   const root = useRef<HTMLDivElement>(null);
@@ -73,20 +82,10 @@ export function Studio() {
   }, [menuOpen]);
 
   const showProject = (index: number) => setModal({ kind: 'project', index });
-  const showWork = () =>
-    setModal({
-      kind: 'collection',
-      title: 'All films and campaigns',
-      indexes: allProjects,
-    });
+  const showFilms = () =>
+    setModal({ kind: 'collection', title: 'Films and campaigns', indexes: publicFilms });
   const showApproach = () => setModal({ kind: 'approach' });
   const showContact = () => setModal({ kind: 'contact' });
-
-  function beginInquiry(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const email = String(new FormData(event.currentTarget).get('email') ?? '');
-    setModal({ kind: 'contact', email });
-  }
 
   return (
     <div ref={root} className="portfolio">
@@ -257,50 +256,7 @@ export function Studio() {
           </div>
         </section>
 
-        <section id="work" className="section dark-surface">
-          <div className="shell">
-            <SectionTitle
-              label="Featured collections"
-              title={'Explore selected work in\nfilm, campaigns and motion'}
-              center
-            />
-            <div className="three-grid section-body" data-stagger>
-              {spaces.map((item) => (
-                <button
-                  type="button"
-                  key={item.title}
-                  className="collection-card image-frame image-hover"
-                  onClick={() =>
-                    setModal({
-                      kind: 'collection',
-                      title: item.title,
-                      indexes: item.projects,
-                    })
-                  }
-                  data-rise
-                >
-                  <FilmImage name={item.image} alt={item.alt} />
-                  <span className="card-arrow round-action">
-                    <ArrowUpRight size={21} />
-                  </span>
-                  <span className="collection-caption">
-                    <strong>{item.title}</strong>
-                    <span>{item.text}</span>
-                  </span>
-                </button>
-              ))}
-            </div>
-            <div className="section-note" data-rise>
-              <ContactMark />
-              <span>
-                Discover the films and campaigns in the portfolio.{' '}
-                <button type="button" className="text-link" onClick={showWork}>
-                  View all projects
-                </button>
-              </span>
-            </div>
-          </div>
-        </section>
+        <FeaturedCollections onOpenCollection={(title, indexes) => setModal({ kind: 'collection', title, indexes })} />
 
         <section id="process" className="section light-surface">
           <div className="shell">
@@ -368,45 +324,15 @@ export function Studio() {
           </div>
         </section>
 
-        <section id="films" className="section dark-surface">
-          <div className="shell">
-            <SectionTitle
-              label="Film spotlight"
-              title={'Featured films and\ncreative projects'}
-              center
-            />
-            <div className="three-grid section-body" data-stagger>
-              {spotlight.map((index, card) => {
-                const item = projects[index];
-                const Icon = [Clapperboard, Sparkles, Film][card];
-                return (
-                  <button
-                    className="spotlight-card"
-                    type="button"
-                    key={item.title}
-                    onClick={() => showProject(index)}
-                    data-rise
-                    aria-label={`View ${item.title}`}
-                  >
-                    <span className="spotlight-copy">
-                      <Icon size={47} strokeWidth={1.25} />
-                      <strong>{item.title}</strong>
-                      <span>{item.type}</span>
-                    </span>
-                    <span className="image-frame spotlight-picture image-hover">
-                      <FilmImage name={item.image} alt={item.alt} />
-                      <span className="round-action card-arrow">
-                        <ArrowUpRight size={20} />
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        <FilmSpotlight onProject={showProject} onExplore={showFilms} />
 
-        <section id="events" className="section light-surface">
+        <section id="events" className="section screenings light-surface">
+          <div className="screenings-sketches" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
           <div className="shell">
             <div className="split-heading">
               <SectionTitle
@@ -418,7 +344,7 @@ export function Studio() {
                   Watch published work and find the official Viewing Room entry
                   for STORY.
                 </p>
-                <ActionButton onClick={showWork}>View All Films</ActionButton>
+                <ActionButton onClick={showFilms}>View All Films</ActionButton>
               </div>
             </div>
             <div className="three-grid section-body" data-stagger>
@@ -457,40 +383,7 @@ export function Studio() {
           </div>
         </section>
 
-        <section id="credits" className="section dark-surface">
-          <div className="shell">
-            <SectionTitle
-              label="The STORY team"
-              title={'Meet the collaborators\nbehind STORY'}
-              center
-            />
-            <div className="four-grid section-body" data-stagger>
-              {credits.map((credit) => (
-                <a
-                  className="credit-card"
-                  href={storyTrailer}
-                  target="_blank"
-                  rel="noreferrer"
-                  key={credit.name}
-                  data-rise
-                >
-                  <div className="image-frame credit-image image-hover">
-                    <FilmImage
-                      name={credit.image}
-                      alt={credit.alt}
-                      sizes="(max-width: 767px) 100vw, 295px"
-                    />
-                    <span className="round-action card-arrow credit-arrow">
-                      <ArrowUpRight size={20} />
-                    </span>
-                  </div>
-                  <h3>{credit.name}</h3>
-                  <p>{credit.role}</p>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
+        <StoryTeam />
 
         <section id="showcase" className="section showcase light-surface">
           <div className="shell">
@@ -507,25 +400,65 @@ export function Studio() {
             <span className="showcase-decoration" aria-hidden="true">
               <FilmImage name="cinema-camera" sizes="290px" />
             </span>
-            <div className="showcase-fan">
-              {showcase.map((index, position) => (
-                <button
-                  key={index}
-                  type="button"
-                  className={`showcase-card fan-${position + 1}`}
-                  aria-label={`Explore ${projects[index].title}`}
-                  onClick={() => showProject(index)}
-                >
-                  <span className="image-frame">
-                    <FilmImage
-                      name={projects[index].image}
-                      alt={projects[index].alt}
-                      sizes="(max-width: 767px) 40vw, 250px"
-                    />
-                  </span>
-                </button>
-              ))}
+            <div id="showcase-projects" className="showcase-viewport" data-lenis-prevent-horizontal>
+              <ul className="showcase-fan" aria-label="Film project gallery">
+                {showcase.map(({ project, layer, summary }) => {
+                  const { title, type, image } = projects[project];
+
+                  return (
+                    <li className={`showcase-slot fan-${layer}`} key={project}>
+                      <button
+                        type="button"
+                        className="showcase-card"
+                        aria-label={`Explore ${title}`}
+                        onClick={() => showProject(project)}
+                      >
+                        <span className="showcase-print">
+                          <span className="image-frame">
+                            <FilmImage name={image} sizes="(max-width: 767px) 78vw, (max-width: 991px) 40vw, 30vw" />
+                          </span>
+                          <span className="showcase-caption" aria-hidden="true">
+                            <span className="showcase-caption-copy">
+                              <span className="showcase-details">
+                                <span className="showcase-category">{type}</span>
+                                <span>{summary}</span>
+                              </span>
+                              <span className="showcase-project-title">{title}</span>
+                            </span>
+                            <span className="showcase-arrow">
+                              <ArrowUpRight size={19} />
+                            </span>
+                          </span>
+                          <svg className="showcase-border" aria-hidden="true" focusable="false">
+                            <rect x="1" y="1" pathLength="100" />
+                          </svg>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
+          </div>
+          <div className="showcase-controls" role="group" aria-label="Gallery controls">
+            <button
+              type="button"
+              className="round-action round-outline"
+              data-showcase-step="previous"
+              aria-label="Previous project"
+              aria-controls="showcase-projects"
+            >
+              <ArrowLeft size={20} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="round-action round-outline"
+              data-showcase-step="next"
+              aria-label="Next project"
+              aria-controls="showcase-projects"
+            >
+              <ArrowRight size={20} aria-hidden="true" />
+            </button>
           </div>
           <div className="shell">
             <div className="section-note showcase-note" data-rise>
@@ -536,19 +469,6 @@ export function Studio() {
                   Discuss a project
                 </a>
               </span>
-            </div>
-          </div>
-        </section>
-
-        <section id="quotes" className="section dark-surface">
-          <div className="shell">
-            <SectionTitle
-              label="In their words"
-              title={'From the press and\nin their own words'}
-              center
-            />
-            <div className="section-body">
-              <QuoteCarousel />
             </div>
           </div>
         </section>
@@ -585,9 +505,10 @@ export function Studio() {
             </div>
           </div>
         </section>
+        <ProductionFAQ />
       </main>
 
-      <ContactFooter onSubmit={beginInquiry} onContact={showContact} />
+      <ContactFooter onContact={showContact} />
       <PortfolioDialog current={modal} onChange={setModal} />
     </div>
   );
@@ -633,39 +554,11 @@ function ContactMark() {
   );
 }
 
-function ContactFooter({
-  onSubmit,
-  onContact,
-}: {
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  onContact: () => void;
-}) {
+function ContactFooter({ onContact }: { onContact: () => void }) {
   return (
     <footer className="site-footer dark-surface" id="contact">
       <div className="shell">
-        <section className="contact-cta" aria-labelledby="contact-heading">
-          <AnimatedTitle id="contact-heading" text={'Have a story\nin mind?'} />
-          <div className="contact-form" data-rise>
-            <label htmlFor="cta-email">Discuss a project</label>
-            <form onSubmit={onSubmit}>
-              <input
-                id="cta-email"
-                type="email"
-                name="email"
-                autoComplete="email"
-                placeholder="Your email address"
-                required
-              />
-              <button
-                type="submit"
-                className="round-action"
-                aria-label="Open project inquiry"
-              >
-                <Send size={23} />
-              </button>
-            </form>
-          </div>
-        </section>
+        <ContactSection />
         <div className="footer-columns">
           <div className="footer-brand">
             <Brand />

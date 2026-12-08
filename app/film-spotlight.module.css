@@ -1,0 +1,268 @@
+.section {
+  --spotlight-red: #ff141c;
+  --line: #d31820;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: 29px;
+  background: #060303;
+  color: #f8f7f7;
+  text-align: center;
+}
+
+.section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/media/film-spotlight-backdrop.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
+.inner {
+  width: min(1250px, calc(100% - clamp(32px, 12vw, 220px)));
+  margin-inline: auto;
+}
+
+.header :global(.eyebrow) {
+  min-height: 40px;
+  gap: 10px;
+  padding-inline: 17px;
+  color: white;
+  font-size: clamp(14px, 1.02vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.header :global(.eyebrow) svg {
+  color: var(--spotlight-red);
+}
+
+.header h2 {
+  margin-top: 13px;
+  font: 400 clamp(33px, 2.55vw, 45px) / 1.06 'Collections Anton', 'Arial Narrow', sans-serif;
+}
+
+.header :global(.title-line) {
+  transform: translateY(2px) scaleY(0.95);
+}
+
+.header::after {
+  display: block;
+  width: 79px;
+  height: 4px;
+  margin: 19px auto 0;
+  background: var(--spotlight-red);
+  content: '';
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.02vw, 18px);
+  margin-top: 26px;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: 57.4% minmax(0, 1fr);
+  overflow: hidden;
+  min-width: 0;
+  min-height: 306px;
+  aspect-ratio: 405 / 545;
+  border: 1px solid var(--spotlight-red);
+  border-radius: 999px;
+  background: #130a0a;
+  color: inherit;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.card:is(:hover, :focus-visible) {
+  border-color: #ff555b;
+  box-shadow: 0 0 24px #ec162329;
+}
+
+.picture {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-bottom: 1px solid var(--spotlight-red);
+  background: #150f10;
+}
+
+.picture img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.67, 0.3, 1);
+}
+
+.card:first-child .picture img {
+  object-position: 19% center;
+  scale: 1.2;
+  filter: brightness(1.3) contrast(1.26) sepia(0.18) saturate(1.22);
+}
+
+.card:nth-child(2) .picture img {
+  object-position: 49% center;
+  scale: 1.17;
+  filter: contrast(1.06) saturate(1.1);
+}
+
+.card:nth-child(3) .picture img {
+  object-position: 66% center;
+}
+
+.picture::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, #ffcecb2b 50%, transparent 62%);
+  opacity: 0;
+  transform: translateX(-100%);
+  pointer-events: none;
+  content: '';
+}
+
+.card:is(:hover, :focus-visible) .picture img {
+  transform: scale(1.045);
+}
+
+.card:is(:hover, :focus-visible) .picture::after {
+  animation: shine 0.85s ease-out;
+}
+
+@keyframes shine {
+  18% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(12px, 1.05vw, 19px) 10px 24px;
+  background: radial-gradient(ellipse at 48% 42%, #1e1213, #110909 93%);
+}
+
+.caption svg {
+  flex: none;
+  margin-bottom: 4px;
+  color: #ff626b;
+  transition: transform 0.28s ease, color 0.28s ease;
+}
+
+.card:is(:hover, :focus-visible) .caption svg {
+  color: #ffa8ab;
+  transform: translateY(-2px);
+}
+
+.caption strong {
+  font: 400 clamp(19px, 1.48vw, 26px) / 1.2 'Collections Anton', 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+}
+
+.caption > span {
+  max-width: 31ch;
+  color: #f7f3f3;
+  font-size: clamp(14px, 1.08vw, 19px);
+  line-height: 1.3;
+  letter-spacing: -0.027em;
+}
+
+.explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+  min-height: 64px;
+  min-width: min(325px, 100%);
+  margin-top: 26px;
+  padding-inline: 39px;
+  border: 1px solid #eee;
+  border-radius: 100px;
+  background: #fafafa;
+  color: #080606;
+  font-size: clamp(18px, 1.42vw, 25px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  transition: background-color 0.25s ease;
+}
+
+.explore svg {
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.explore:is(:hover, :focus-visible) {
+  background: #ffdce0;
+}
+
+.explore:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    width: calc(100% - 40px);
+  }
+  .caption svg {
+    width: 39px;
+    height: 39px;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .section {
+    padding-block: 34px 38px;
+    background: radial-gradient(ellipse at 100% 88%, #2d0609, #060303 52%);
+  }
+  .section::before {
+    inset: 0 0 auto;
+    aspect-ratio: 1.65;
+    background-size: 135% auto;
+    background-position: left top;
+    mask-image: linear-gradient(black 55%, transparent);
+  }
+  .section::after {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    aspect-ratio: 3;
+    background: url('/media/film-spotlight-backdrop.webp') right bottom / 135% auto no-repeat;
+    mask-image: linear-gradient(transparent, black 55%);
+    pointer-events: none;
+    content: '';
+  }
+  .inner {
+    width: min(360px, calc(100% - 36px));
+  }
+  .header h2 {
+    font-size: clamp(27px, 8.1vw, 34px);
+  }
+  .grid {
+    width: min(100%, 325px);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .caption {
+    gap: 6px;
+  }
+  .explore {
+    min-height: 52px;
+    min-width: 0;
+    padding-inline: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:is(:hover, :focus-visible) .picture::after {
+    animation: none;
+  }
+  .card:is(:hover, :focus-visible) .picture img,
+  .card:is(:hover, :focus-visible) .caption svg,
+  .explore:is(:hover, :focus-visible) svg {
+    transform: none;
+  }
+}

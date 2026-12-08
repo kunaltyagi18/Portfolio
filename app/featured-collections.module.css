@@ -1,0 +1,446 @@
+@font-face {
+  font-family: 'Collections Anton';
+  src: url('/fonts/anton-collections.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Collections Condensed';
+  src: url('/fonts/roboto-condensed-collections.woff2') format('woff2');
+  font-weight: 800 900;
+  font-display: swap;
+}
+
+.section {
+  --collections-red: #ff1720;
+  --line: #d91a1c;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(30px, 2.3vw, 35px) clamp(39px, 3.32vw, 51px);
+  background: #060303;
+  color: #f8f7f7;
+}
+
+.section::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('/media/featured-collections-backdrop.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
+.inner {
+  position: relative;
+  width: min(1212px, calc(100% - clamp(32px, 9.8vw, 160px)));
+  margin-inline: auto;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+}
+
+.title :global(.eyebrow) {
+  min-height: 30px;
+  gap: 9px;
+  padding: 3px 14px 3px 11px;
+  color: white;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+.title :global(.eyebrow) svg {
+  width: 15px;
+  height: 15px;
+  color: var(--collections-red);
+}
+
+.title h2 {
+  margin: 8px 0 0;
+  font: 400 clamp(28px, 3.26vw, 50px) / 1 'Collections Anton', 'Arial Narrow', sans-serif;
+  letter-spacing: 0.06px;
+}
+
+.title :global(.title-line) {
+  transform: translateY(2px) scaleY(0.91);
+}
+
+.title::after,
+.subheading::before {
+  display: block;
+  flex: none;
+  width: 41px;
+  height: 4px;
+  background: var(--collections-red);
+  content: '';
+}
+
+.title::after {
+  margin-top: clamp(15px, 1.44vw, 22px);
+}
+
+.explore,
+.all {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  width: fit-content;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.explore {
+  min-height: 50px;
+  margin: 0 21px 27px 0;
+  padding-inline: 24px 20px;
+  border: 1px solid var(--collections-red);
+  border-radius: 12px;
+  background: #0a0405b3;
+  color: white;
+  font-size: 17px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.explore svg {
+  color: var(--collections-red);
+}
+
+.explore:is(:hover, :focus-visible) {
+  background: #48090e;
+}
+
+.subheading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: clamp(23px, 1.82vw, 28px) 0 21px;
+  font: 800 clamp(21px, 1.83vw, 28px) / 1.18 'Collections Condensed', 'Arial Narrow', sans-serif;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(13px, 1.7vw, 26px);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #ee141b;
+  border-radius: 19px;
+  background: #0b0708;
+  color: white;
+  text-align: left;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.card:is(:hover, :focus-visible) {
+  border-color: #ff4146;
+  box-shadow: 0 0 17px #fa252329;
+}
+
+.expertise {
+  display: block;
+  width: 100%;
+  min-height: 222px;
+  aspect-ratio: 1.5;
+}
+
+.expertiseImage {
+  position: absolute;
+  inset: 0;
+}
+
+.expertiseImage::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 27%, #0002 43%, #000c 70%, #030101 100%);
+  pointer-events: none;
+  content: '';
+}
+
+.expertiseImage img,
+.thumbnail img {
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.22, 0.68, 0.31, 1);
+}
+
+.expertiseImage img {
+  object-position: center 43%;
+  filter: brightness(1.14) saturate(1.24);
+}
+
+.card:is(:hover, :focus-visible) img {
+  transform: scale(1.045);
+}
+
+.expertiseCaption,
+.projectCaption {
+  display: grid;
+  align-items: end;
+  gap: 16px;
+}
+
+.expertiseCaption {
+  position: absolute;
+  inset: auto 17px 22px 23px;
+  grid-template-columns: 37px minmax(0, 1fr) auto;
+}
+
+.expertiseIcon {
+  align-self: start;
+  line-height: 1;
+}
+
+.expertiseIcon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.copy > span {
+  color: #f1eded;
+  font-size: 14px;
+  line-height: 1.39;
+  letter-spacing: -0.025em;
+}
+
+.expertise strong {
+  font: 400 22px / 1.18 'Collections Anton', 'Arial Narrow', sans-serif;
+  text-transform: uppercase;
+}
+
+.arrow,
+.play {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--collections-red);
+  border-radius: 50%;
+  color: white;
+}
+
+.arrow {
+  align-self: end;
+  background: #070303;
+  transition: background-color 0.26s ease, border-color 0.26s ease;
+}
+
+.arrow svg,
+.explore svg,
+.all svg {
+  flex: none;
+  transition: transform 0.26s ease;
+}
+
+.card:is(:hover, :focus-visible) .arrow {
+  border-color: #d01923;
+  background: #c61923;
+}
+
+.card:is(:hover, :focus-visible) .arrow svg,
+.explore:is(:hover, :focus-visible) svg,
+.all:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
+
+.projects {
+  margin-top: clamp(23px, 2.67vw, 41px);
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+}
+
+.thumbnail {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2;
+  background: #151011;
+}
+
+.thumbnail img {
+  --thumbnail-scale: 1;
+  object-position: center 43%;
+  scale: var(--thumbnail-scale);
+}
+
+.project:first-child .thumbnail img {
+  object-position: center 31%;
+}
+
+.project:nth-child(2) .thumbnail img {
+  --thumbnail-scale: 1.18;
+  object-position: center;
+}
+
+.play {
+  position: absolute;
+  bottom: 11px;
+  left: 20px;
+  border-color: white;
+  background: #10080b57;
+}
+
+.projectCaption {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 74px;
+  padding: 10px 17px 13px 23px;
+  background: linear-gradient(145deg, #120b0c, #080606);
+}
+
+.projectCaption .arrow {
+  align-self: center;
+}
+
+.project strong {
+  font: 750 23px / 1.12 var(--body);
+  letter-spacing: -0.035em;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(35px, 3.71vw, 57px);
+}
+
+.all {
+  min-height: 66px;
+  padding-inline: clamp(20px, 2.34vw, 36px);
+  border: 1px solid white;
+  border-radius: 100px;
+  background: #fafafa;
+  color: #080606;
+  font-size: clamp(17px, 1.56vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.all:is(:hover, :focus-visible) {
+  border-color: #ffd2d4;
+  background: #ffdce0;
+}
+
+@media (min-width: 1320px) {
+  .inner {
+    left: 9px;
+  }
+  .expertise {
+    min-height: 258px;
+  }
+  .footer {
+    transform: translateX(-9px);
+  }
+  .all {
+    min-width: 325px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .expertiseCaption,
+  .projectCaption {
+    gap: 10px;
+  }
+
+  .expertiseCaption {
+    inset-inline: 13px;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+  }
+
+  .expertiseIcon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .projectCaption {
+    padding-inline: 13px;
+  }
+
+  .expertise strong,
+  .project strong {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    background: radial-gradient(ellipse at 100% 100%, #3a0509, #060303 61%);
+  }
+  .section::before {
+    inset: 0 0 auto;
+    aspect-ratio: 1.5;
+    mask-image: linear-gradient(black 65%, transparent);
+  }
+  .arrow {
+    width: 32px;
+    height: 32px;
+  }
+  .explore {
+    margin-inline-end: 0;
+    padding-inline: 13px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+  .explore {
+    min-height: 43px;
+    margin-bottom: 0;
+  }
+  .subheading {
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 620px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .expertiseCaption {
+    bottom: 17px;
+  }
+  .all {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 370px) {
+  .projectCaption {
+    min-height: 87px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:is(:hover, :focus-visible) img,
+  .card:is(:hover, :focus-visible) .arrow svg,
+  .explore:is(:hover, :focus-visible) svg,
+  .all:is(:hover, :focus-visible) svg {
+    transform: none;
+  }
+}

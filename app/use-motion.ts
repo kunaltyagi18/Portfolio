@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { useLayoutEffect, type RefObject } from 'react';
 import { setupCameraDolly } from './hero-camera-motion';
+import { setupShowcaseCarousel, setupStaticShowcaseControls } from './showcase-carousel';
 
 export function useMotion(root: RefObject<HTMLDivElement | null>) {
   useLayoutEffect(() => {
@@ -13,6 +14,10 @@ export function useMotion(root: RefObject<HTMLDivElement | null>) {
 
     gsap.registerPlugin(ScrollTrigger);
     const motion = gsap.matchMedia();
+    const gallery = page.querySelector<HTMLElement>('.showcase-viewport');
+    if (gallery) {
+      motion.add('(prefers-reduced-motion: reduce)', () => setupStaticShowcaseControls(gallery));
+    }
     motion.add(
       '(prefers-reduced-motion: no-preference)',
       () => {
@@ -120,20 +125,11 @@ export function useMotion(root: RefObject<HTMLDivElement | null>) {
             });
           });
 
-        gsap.from('.showcase-card', {
-          '--spread': 0,
-          stagger: { each: 0.09, from: 'center' },
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '.showcase-fan',
-            start: 'top 93%',
-            end: 'center 59%',
-            scrub: 0.65,
-          },
-        });
+        const stopGallery = gallery ? setupShowcaseCarousel(gallery) : undefined;
 
         return () => {
           stopCamera?.();
+          stopGallery?.();
           gsap.ticker.remove(tick);
           lenis.destroy();
           page

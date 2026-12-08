@@ -14,9 +14,9 @@ export function FilmImage({
   return <Image src={`/media/${name}.webp`} alt={alt} fill sizes={sizes} />;
 }
 
-export function Brand() {
+export function Brand({ href = '#top' }: { href?: string }) {
   return (
-    <a href="#top" className="brand" aria-label="Vinayak Vyas home">
+    <a href={href} className="brand" aria-label="Vinayak Vyas home">
       <span className="brand-mark" aria-hidden="true">
         V.
       </span>
