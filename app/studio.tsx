@@ -14,12 +14,11 @@ import {
   MapPin,
   Menu,
   Play,
-  Sparkles,
-  Video,
   X,
   Youtube,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Approach } from './approach';
 import { ContactSection } from './contact';
 import {
   contactEmail,
@@ -28,7 +27,6 @@ import {
   pressIssue,
   projects,
   screenings,
-  spaces,
   storyTrailer,
 } from './content';
 import { FeaturedCollections } from './featured-collections';
@@ -258,72 +256,7 @@ export function Studio() {
 
         <FeaturedCollections onOpenCollection={(title, indexes) => setModal({ kind: 'collection', title, indexes })} />
 
-        <section id="process" className="section light-surface">
-          <div className="shell">
-            <div className="split-heading" data-entrance>
-              <SectionTitle
-                label="Why work together"
-                title={'A filmmaker’s approach\nto visual storytelling'}
-              />
-              <div>
-                <p data-entrance-copy>
-                  From concept development and filming to the final edit,
-                  Vinayak works across production and post to carry a film’s
-                  creative direction through each stage.
-                </p>
-                <button
-                  type="button"
-                  className="text-link"
-                  onClick={showApproach}
-                  data-entrance-copy
-                >
-                  See capabilities and process
-                </button>
-              </div>
-            </div>
-            <div className="approach-grid section-body" id="services">
-              <div className="metrics" data-stagger="compact">
-                <Metric
-                  icon={Video}
-                  number={2017}
-                  title="Filmmaking since"
-                  text="Moved into filmmaking after starting in animation."
-                />
-                <Metric
-                  icon={Clapperboard}
-                  number={projects.length}
-                  digits={2}
-                  title="Selected projects"
-                  text="Independent films, fashion projects and brand campaigns."
-                />
-              </div>
-              <div className="approach-art" data-rise aria-hidden="true">
-                <div className="approach-ring">
-                  <FilmImage name="film-photo" sizes="450px" />
-                </div>
-                <FilmImage
-                  name="cinema-reel"
-                  sizes="(max-width: 767px) 75vw, 440px"
-                />
-              </div>
-              <div className="metrics" data-stagger="compact">
-                <Metric
-                  icon={Film}
-                  number={spaces.length}
-                  digits={2}
-                  title="Creative disciplines"
-                  text="Direction, creative direction, and editing and motion graphics."
-                />
-                <Metric
-                  icon={Sparkles}
-                  number={2019}
-                  title="Film Bazaar catalogue"
-                  text="STORY was listed in the short films Viewing Room catalogue."
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+        <Approach onExplore={showApproach} />
 
         <FilmSpotlight onProject={showProject} onExplore={showFilms} />
 
@@ -485,33 +418,6 @@ export function Studio() {
       <ContactFooter onContact={showContact} />
       <PortfolioDialog current={modal} onChange={setModal} />
     </div>
-  );
-}
-
-function Metric({
-  icon: Icon,
-  number,
-  digits = 1,
-  title,
-  text,
-}: {
-  icon: typeof Film;
-  number: number;
-  digits?: number;
-  title: string;
-  text: string;
-}) {
-  return (
-    <article className="metric" data-rise>
-      <div className="metric-number">
-        <Icon size={39} strokeWidth={1.4} />
-        <span data-count={number} data-digits={digits}>
-          {String(number).padStart(digits, '0')}
-        </span>
-      </div>
-      <h3>{title}</h3>
-      <p>{text}</p>
-    </article>
   );
 }
 

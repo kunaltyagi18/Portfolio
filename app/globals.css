@@ -759,70 +759,6 @@ img {
 .split-heading .text-link {
   margin-top: 14px;
 }
-.approach-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 5.4vw, 77px);
-  min-height: 550px;
-}
-.metrics {
-  display: grid;
-  gap: 70px;
-}
-.metric-number {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font: 400 30px/1.55 var(--display);
-}
-.metric-number svg {
-  color: var(--accent);
-  flex: none;
-}
-.metric h3 {
-  margin-block: 8px 15px;
-}
-.metric p {
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
-}
-.approach-art {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  aspect-ratio: 1;
-  margin-inline: auto;
-}
-.approach-art::before {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  content: '';
-}
-.approach-ring {
-  position: absolute;
-  inset: 7%;
-  overflow: hidden;
-  border-radius: 50%;
-  z-index: -1;
-}
-.approach-ring::after {
-  position: absolute;
-  inset: 7%;
-  border-radius: 50%;
-  background: var(--paper);
-  content: '';
-}
-.approach-ring img {
-  object-fit: cover;
-}
-.approach-art > img {
-  object-fit: contain;
-}
-
 .screenings {
   position: relative;
   isolation: isolate;
@@ -1484,14 +1420,6 @@ img {
   .three-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .approach-art {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    width: min(100%, 525px);
-  }
-  .metrics {
-    grid-row: 1;
-  }
   h1 {
     font-size: 43px;
   }
@@ -1504,10 +1432,6 @@ img {
   }
   .about-specialties > div {
     gap: 10px;
-  }
-  .approach-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
   }
   .footer-columns {
     gap: 38px;
@@ -1584,16 +1508,6 @@ img {
   }
   .three-grid {
     gap: 20px;
-  }
-  .approach-grid {
-    gap: 18px;
-    min-height: 430px;
-  }
-  .metrics {
-    gap: 40px;
-  }
-  .metric-number {
-    font-size: 25px;
   }
   .release-card {
     min-height: 440px;
@@ -1744,21 +1658,6 @@ img {
   .section-note {
     gap: 8px;
     margin-top: 35px;
-  }
-  .approach-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  .approach-art {
-    grid-row: 2;
-    width: min(90%, 380px);
-  }
-  .metrics {
-    grid-row: auto;
-    gap: 26px;
-  }
-  .metric p {
-    padding-top: 12px;
   }
   .release-card {
     min-height: 0;
