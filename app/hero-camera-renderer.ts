@@ -1,3 +1,8 @@
+import { cameraFrames } from './hero-camera-frames';
+
+const imageAspect = 1672 / 941;
+const bodyAspect = cameraFrames[0].width / cameraFrames[0].height;
+
 const vertexSource = `#version 300 es
 out vec2 screenUv;
 
@@ -26,6 +31,7 @@ uniform vec4 uOpenings[4];
 
 const float imageAspect = 1672.0 / 941.0;
 const vec2 imageRatio = vec2(1.0, imageAspect);
+const vec2 bodyRatio = vec2(1.0, ${bodyAspect});
 
 vec2 project(vec4 plane, vec2 ray, float distance) {
   return vec2(0.5) + (uCamera.xy + ray * distance - plane.xy) * imageRatio / plane.w;
@@ -50,7 +56,7 @@ vec3 room(vec2 ray) {
   return texture(uStudio, uv).rgb * imageEdge(uv);
 }
 
-vec4 opticalSurface(sampler2D image, vec4 plane, vec4 opening, vec2 ray, bool body, bool iris) {
+vec4 opticalSurface(sampler2D image, vec4 plane, vec4 opening, vec2 ray, bool iris) {
   float distance = plane.z - uCamera.z;
   if (distance <= 0.0001) return vec4(0.0);
 
@@ -69,11 +75,9 @@ vec4 opticalSurface(sampler2D image, vec4 plane, vec4 opening, vec2 ray, bool bo
   float aperture = (1.0 - smoothstep(0.88, 1.05, apertureRadius)) * transmission;
   if (aperture >= 0.999) return vec4(0.0);
 
-  if (!body) {
-    // Give the recorded glass a shallow curvature around the common optical axis.
-    uv += (uv - opening.xy) * (0.018 * min(dot(fromAxis, fromAxis), 5.0)) * transmission;
-  }
-  float opacity = (1.0 - aperture) * (body ? 1.0 : imageEdge(uv));
+  // Give the glass a shallow curvature around the common optical axis.
+  uv += (uv - opening.xy) * (0.018 * min(dot(fromAxis, fromAxis), 5.0)) * transmission;
+  float opacity = (1.0 - aperture) * imageEdge(uv);
   return vec4(texture(image, uv).rgb * opacity, opacity);
 }
 
@@ -84,30 +88,35 @@ void main() {
   vec2 ray = twist * screen / (1.0 + dot(uLean, screen));
   float bodyDistance = uPlanes[0].z - uCamera.z;
   float coverage = 1.0;
+  vec4 scene = vec4(0.0);
   if (bodyDistance > 0.0001) {
-    vec2 uv = project(uPlanes[0], ray, bodyDistance);
-    coverage = imageEdge(uv) * (1.0 - smoothstep(0.54, 0.93, length((uv - 0.5) / vec2(0.67, 0.83))));
-  }
-  if (coverage <= 0.0) {
-    color = vec4(0.0);
-    return;
+    vec2 uv = 0.5 + (uCamera.xy + ray * bodyDistance - uPlanes[0].xy) * bodyRatio;
+    if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
+      color = vec4(0.0);
+      return;
+    }
+    vec4 body = texture(uCameraBody, uv);
+    coverage = body.a * clamp(uv.x / 0.07, 0.0, 1.0) * clamp((1.0 - uv.x) / 0.16, 0.0, 1.0)
+      * clamp(uv.y / 0.10, 0.0, 1.0) * clamp((1.0 - uv.y) / 0.12, 0.0, 1.0);
+    vec4 opening = uOpenings[0];
+    float radius = length((uv - opening.xy) / opening.zw);
+    float transmission = smoothstep(0.085, 0.173, opening.z / bodyDistance);
+    float opacity = 1.0 - transmission * (1.0 - smoothstep(0.84, 1.08, radius));
+    scene = vec4(body.rgb * opacity, opacity);
   }
 
   // Trace from the nearest surface to the set. Opaque metal stops the ray before it samples deeper textures.
-  vec4 scene = opticalSurface(uCameraBody, uPlanes[0], uOpenings[0], ray, true, false);
-  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uBarrel, uPlanes[1], uOpenings[1], ray, false, false);
-  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uGlass, uPlanes[2], uOpenings[2], ray, false, false);
-  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uIris, uPlanes[3], uOpenings[3], ray, false, true);
+  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uBarrel, uPlanes[1], uOpenings[1], ray, false);
+  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uGlass, uPlanes[2], uOpenings[2], ray, false);
+  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uIris, uPlanes[3], uOpenings[3], ray, true);
   if (scene.a < 0.999) scene.rgb += (1.0 - scene.a) * room(ray);
   color = vec4(scene.rgb * coverage, coverage);
 }
 `;
 
-export const imageAspect = 1672 / 941;
-
 // The opening contours are measured against the supplied photographs, in image UV coordinates.
 const openings = [
-  [0.455, 0.567, 0.07, 0.116],
+  [637 / 1501, 599 / 1048, 107 / 1501, 104 / 1048],
   [0.547, 0.495, 0.096, 0.155],
   [0.55, 0.527, 0.105, 0.17],
   [0.597, 0.548, 0.033, 0.057],
@@ -125,14 +134,15 @@ const surfaces = [
 type Point = readonly [number, number];
 const axis: Point[] = [];
 const planes = surfaces.flatMap(({ z, width, registration }, index) => {
+  const aspect = index === 0 ? bodyAspect : imageAspect;
   const [x, y] = axis[index - 1] ?? [0, 0];
   const centerX = x - (registration[0] - 0.5) * width;
-  const centerY = y - ((registration[1] - 0.5) * width) / imageAspect;
+  const centerY = y - ((registration[1] - 0.5) * width) / aspect;
   const opening = openings[index];
   if (opening) {
     axis.push([
       centerX + (opening[0] - 0.5) * width,
-      centerY + ((opening[1] - 0.5) * width) / imageAspect,
+      centerY + ((opening[1] - 0.5) * width) / aspect,
     ]);
   }
   return [centerX, centerY, z, width];

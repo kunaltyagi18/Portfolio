@@ -3,7 +3,6 @@ export const navigation = [
   ['About', '#about'],
   ['Work', '#work'],
   ['Films', '#films'],
-  ['Press', '#press'],
   ['Contact', '#contact'],
 ] as const;
 
@@ -58,6 +57,16 @@ export type Project = {
   gallery?: readonly { image: string; alt: string }[];
 };
 
+const bharatFilm = {
+  slug: 'bharat',
+  title: 'Bharat',
+  type: 'Fashion film · Creative direction',
+  image: 'still-bharat',
+  alt: 'Bharat fashion film preview',
+  text: 'A fashion film for Vibha Amit, featured in Vinayak’s creative direction portfolio.',
+  href: 'https://vimeo.com/761903206',
+} satisfies Project;
+
 export const projects: Project[] = [
   {
     slug: 'story',
@@ -70,15 +79,7 @@ export const projects: Project[] = [
     href: cinehub,
     sourceLabel: 'Watch the full film on CineHub',
   },
-  {
-    slug: 'bharat',
-    title: 'Bharat',
-    type: 'Fashion film · Creative direction',
-    image: 'still-bharat',
-    alt: 'Bharat fashion film preview',
-    text: 'A fashion film for Vibha Amit, featured in Vinayak’s creative direction portfolio.',
-    href: 'https://vimeo.com/761903206',
-  },
+  bharatFilm,
   {
     slug: 'azar',
     title: 'Azar',
@@ -339,6 +340,13 @@ export const screenings = [
     venue: 'Vimeo · Campaign film',
     image: 'still-edrio',
     href: edrioFilm,
+  },
+  {
+    title: bharatFilm.title,
+    text: 'Watch the fashion film for Vibha Amit.',
+    venue: 'Vimeo · Fashion film',
+    image: bharatFilm.image,
+    href: bharatFilm.href,
   },
 ];
 

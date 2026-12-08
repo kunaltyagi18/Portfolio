@@ -32,20 +32,17 @@ import {
 import { FeaturedCollections } from './featured-collections';
 import { FilmSpotlight } from './film-spotlight';
 import { HeroCameraPoster, HeroCameraStage } from './hero-camera';
-import { ProductionFAQ } from './home-additions';
-import { BrandCollaborations, LatestNews, ProductionTimeline } from './homepage-showcases';
+import { BrandCollaborations } from './homepage-showcases';
 import { PortfolioDialog, type PortfolioModal } from './portfolio-dialog';
 import {
   ActionButton,
   ActionLink,
-  AnimatedTitle,
   Brand,
   CardFinish,
   Eyebrow,
   FilmImage,
   SectionTitle,
 } from './portfolio-ui';
-import { StoryTeam } from './story-team';
 import { useMotion } from './use-motion';
 
 const ticker = [
@@ -147,11 +144,11 @@ export function Studio() {
               <div className="hero-eyebrow">
                 <Eyebrow>Vinayak Vyas · Filmmaker</Eyebrow>
               </div>
-              <AnimatedTitle
-                id="hero-title"
-                text={'Stories in motion\nfor film, brands\nand digital work'}
-                hero
-              />
+              <h1 id="hero-title" className="hero-title">
+                <span>Stories in Motion</span>
+                <span>for Films, Brands</span>
+                <em>&amp; Digital Work.</em>
+              </h1>
               <p className="hero-intro">
                 Direction, creative production and editing for independent
                 films, brand campaigns and digital stories.
@@ -165,7 +162,7 @@ export function Studio() {
                   rel="noreferrer"
                   aria-label="Watch STORY trailer"
                 >
-                  <Play size={13} aria-hidden="true" />
+                  <span className="hero-trailer-icon"><Play size={15} fill="currentColor" aria-hidden="true" /></span>
                   STORY Trailer
                 </a>
               </div>
@@ -281,7 +278,7 @@ export function Studio() {
                 <ActionButton onClick={showFilms} entrance>View All Films</ActionButton>
               </div>
             </div>
-            <div className="three-grid section-body" data-stagger>
+            <div className="release-grid section-body" data-stagger>
               {screenings.map((item) => (
                 <a
                   className="release-card motion-card"
@@ -292,7 +289,11 @@ export function Studio() {
                   data-rise
                 >
                   <div className="image-frame release-image">
-                    <FilmImage name={item.image} className="motion-zoom" />
+                    <FilmImage
+                      name={item.image}
+                      sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, (max-width: 1300px) 25vw, 300px"
+                      className="motion-zoom"
+                    />
                     <span className="round-action card-arrow">
                       <ArrowUpRight size={21} />
                     </span>
@@ -301,10 +302,12 @@ export function Studio() {
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
                     <ul>
-                      <li>
-                        <CalendarDays size={21} aria-hidden="true" />
-                        {item.date}
-                      </li>
+                      {item.date && (
+                        <li>
+                          <CalendarDays size={21} aria-hidden="true" />
+                          {item.date}
+                        </li>
+                      )}
                       <li>
                         <MapPin size={21} aria-hidden="true" />
                         {item.venue}
@@ -318,7 +321,7 @@ export function Studio() {
           </div>
         </section>
 
-        <StoryTeam />
+        <BrandCollaborations />
 
         <section id="showcase" className="section showcase light-surface">
           <div className="shell">
@@ -407,12 +410,6 @@ export function Studio() {
             </div>
           </div>
         </section>
-
-        <BrandCollaborations />
-        <ProductionTimeline />
-
-        <LatestNews />
-        <ProductionFAQ />
       </main>
 
       <ContactFooter onContact={showContact} />
@@ -501,9 +498,6 @@ function ContactFooter({ onContact }: { onContact: () => void }) {
               </li>
               <li>
                 <a href="#events">Screenings &amp; releases</a>
-              </li>
-              <li>
-                <a href="#credits">STORY credits</a>
               </li>
               <li>
                 <a href="#showcase">Image showcase</a>

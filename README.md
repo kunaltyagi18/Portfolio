@@ -1,6 +1,6 @@
 # Vinayak Vyas Portfolio
 
-A filmmaking portfolio for Vinayak Vyas featuring short films, brand campaigns, creative direction, editing, and motion work. The homepage presents selected projects, screenings, collaborations, press, and the production process. The work archive includes 16 project pages with credits, stills, and published video links where available.
+A filmmaking portfolio for Vinayak Vyas featuring short films, brand campaigns, creative direction, editing, and motion work. The homepage presents selected projects, screenings and releases, and brand collaborations. The work archive includes 16 project pages with credits, stills, and published video links where available.
 
 The site uses Next.js App Router, TypeScript, Tailwind CSS, GSAP ScrollTrigger, Lenis, and Lucide icons. Scroll-driven features include the camera hero, the Film Spotlight’s center-hinged cards, and the expanding project carousel. The site supports reduced-motion preferences.
 

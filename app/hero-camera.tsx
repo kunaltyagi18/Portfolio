@@ -1,24 +1,20 @@
-const frames = [1, 2, 3, 4, 5] as const;
+import { cameraFrames } from './hero-camera-frames';
 
-function CameraFrame({
-  frame,
-  primary = false,
-}: {
-  frame: number;
-  primary?: boolean;
+function CameraFrame({ frame, poster = false }: {
+  frame: (typeof cameraFrames)[number];
+  poster?: boolean;
 }) {
-  const source = `/media/hero-lens-${frame}`;
-
+  const { source, width, height } = frame;
   return (
     <picture>
-      <source media="(max-width: 767px)" srcSet={`${source}-mobile.webp`} />
+      <source media="(max-width: 767px)" srcSet={source + '-mobile.webp'} />
       <img
-        src={`${source}.webp`}
+        src={source + '.webp'}
         alt=""
-        width={1672}
-        height={941}
+        width={width}
+        height={height}
         decoding="async"
-        fetchPriority={primary ? 'high' : 'auto'}
+        fetchPriority={poster ? 'high' : 'auto'}
       />
     </picture>
   );
@@ -28,8 +24,8 @@ export function HeroCameraStage() {
   return (
     <div className="hero-camera-stage" aria-hidden="true">
       <canvas />
-      {frames.map((frame) => (
-        <CameraFrame frame={frame} key={frame} />
+      {cameraFrames.map((frame) => (
+        <CameraFrame frame={frame} key={frame.source} />
       ))}
     </div>
   );
@@ -38,7 +34,7 @@ export function HeroCameraStage() {
 export function HeroCameraPoster() {
   return (
     <div className="hero-visual" aria-hidden="true">
-      <CameraFrame frame={1} primary />
+      <CameraFrame frame={cameraFrames[0]} poster />
     </div>
   );
 }

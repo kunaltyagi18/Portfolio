@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { createCameraRenderer, getCameraContext, imageAspect, opticalAxis } from './hero-camera-renderer';
+import { createCameraRenderer, getCameraContext, opticalAxis } from './hero-camera-renderer';
 
 type Station = readonly [progress: number, x: number, y: number, z: number];
 const clamp = gsap.utils.clamp(0, 1);
@@ -14,7 +14,6 @@ function measure(hero: HTMLElement, poster: HTMLElement, copy: HTMLElement) {
   const height = bounds.height;
   const visibleHeight = Math.min(height, document.documentElement.clientHeight);
   const focalLength = Math.max(width * 0.66, visibleHeight * 0.965);
-  const openingWidth = Math.min(anchor.width / 0.55, anchor.height * imageAspect);
   const copyBottom = copy.getBoundingClientRect().bottom - bounds.top;
   const stacked = width < 768 && !(width > visibleHeight && visibleHeight <= 560);
   const finishY = stacked ? Math.max(visibleHeight * 0.7, copyBottom + 52) : visibleHeight * 0.54;
@@ -23,7 +22,7 @@ function measure(hero: HTMLElement, poster: HTMLElement, copy: HTMLElement) {
     width,
     height,
     copyBottom,
-    openingZ: -focalLength / openingWidth,
+    openingZ: -focalLength / anchor.width,
     openingX: (anchor.left - bounds.left + anchor.width / 2) / width,
     openingY: (anchor.top - bounds.top + anchor.height / 2) / height,
     finalX: stacked ? 0.57 : 0.66,
@@ -79,7 +78,7 @@ function interpolatePath(path: Station[], progress: number) {
 export function setupCameraDolly(hero: HTMLElement) {
   const stage = hero.querySelector<HTMLElement>('.hero-camera-stage');
   const canvas = stage?.querySelector('canvas');
-  const poster = hero.querySelector<HTMLElement>('.hero-visual');
+  const poster = hero.querySelector<HTMLImageElement>('.hero-visual img');
   const copy = hero.querySelector<HTMLElement>('.hero-copy');
   if (!canvas || !stage || !poster || !copy) return;
   const gl = getCameraContext(canvas);
@@ -89,7 +88,7 @@ export function setupCameraDolly(hero: HTMLElement) {
   const playhead = { progress: 0 };
   let layout = measure(hero, poster, copy);
   let path = cameraPath(layout.openingZ);
-  let renderer: ReturnType<typeof createCameraRenderer>;
+  let renderer: ReturnType<typeof createCameraRenderer> | undefined;
   let disposed = false;
   let previous = -1;
 
@@ -164,7 +163,7 @@ export function setupCameraDolly(hero: HTMLElement) {
 
   canvas.addEventListener('webglcontextlost', onContextLost);
   // Keep the opening poster visible until all five textures are decoded and the first frame has drawn.
-  Promise.all(images.map((image) => image.decode()))
+  Promise.all([poster, ...images].map((image) => image.decode()))
     .then(() => {
       if (disposed) return;
       renderer = createCameraRenderer(canvas, gl, images);
