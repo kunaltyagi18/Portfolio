@@ -1,7 +1,7 @@
 import { ArrowUpRight, Clapperboard, MonitorPlay, Play } from 'lucide-react';
 import Link from 'next/link';
 import { homepageProjects, projects, spaces } from './content';
-import { AnimatedTitle, Eyebrow, FilmImage } from './portfolio-ui';
+import { AnimatedTitle, CardFinish, Eyebrow, FilmImage } from './portfolio-ui';
 import styles from './featured-collections.module.css';
 
 function DirectorChair({ size = 36 }: { size?: number }) {
@@ -21,17 +21,17 @@ export function FeaturedCollections({ onOpenCollection }: {
   return (
     <section id="work" className={styles.section} aria-labelledby="featured-collections-title">
       <div className={styles.inner}>
-        <header className={styles.header}>
+        <header className={styles.header} data-entrance>
           <div className={styles.title}>
             <Eyebrow>Featured Collections</Eyebrow>
             <AnimatedTitle id="featured-collections-title" text={'Explore selected work in\nfilm, campaigns and motion'} />
           </div>
-          <Link className={styles.explore} href="/work/">
+          <Link className={styles.explore} href="/work/" data-entrance-copy>
             Explore All Work <ArrowUpRight size={20} aria-hidden="true" />
           </Link>
         </header>
 
-        <h3 className={styles.subheading} id="creative-expertise-heading">Creative Expertise</h3>
+        <h3 className={styles.subheading} id="creative-expertise-heading" data-entrance-title>Creative Expertise</h3>
         <div className={styles.grid} role="group" aria-labelledby="creative-expertise-heading" data-stagger>
           {spaces.map(({ title, image, text, projects: indexes }, index) => {
             const Icon = expertiseIcons[index];
@@ -39,7 +39,7 @@ export function FeaturedCollections({ onOpenCollection }: {
             return (
               <button
                 type="button"
-                className={`${styles.card} ${styles.expertise} collection-card`}
+                className={`${styles.card} ${styles.expertise} collection-card motion-card`}
                 key={title}
                 onClick={() => onOpenCollection(title, indexes)}
                 data-rise
@@ -55,6 +55,7 @@ export function FeaturedCollections({ onOpenCollection }: {
                   </span>
                   <span className={styles.arrow}><ArrowUpRight size={19} aria-hidden="true" /></span>
                 </span>
+                <CardFinish />
               </button>
             );
           })}
@@ -62,7 +63,7 @@ export function FeaturedCollections({ onOpenCollection }: {
 
         <div className={`${styles.grid} ${styles.projects}`} role="group" aria-label="Featured projects" data-stagger>
           {homepageProjects.map((project) => (
-            <Link href={`/work/${project.slug}/`} className={`${styles.card} ${styles.project}`} key={project.slug} data-rise>
+            <Link href={`/work/${project.slug}/`} className={`${styles.card} ${styles.project} motion-card`} key={project.slug} data-rise>
               <span className={styles.thumbnail}>
                 <FilmImage name={project.image} sizes={imageSizes} />
                 {(project.trailer || project.href) && (
@@ -76,12 +77,13 @@ export function FeaturedCollections({ onOpenCollection }: {
                 </span>
                 <span className={styles.arrow}><ArrowUpRight size={19} aria-hidden="true" /></span>
               </span>
+              <CardFinish />
             </Link>
           ))}
         </div>
 
         <div className={styles.footer}>
-          <Link className={styles.all} href="/work/">
+          <Link className={styles.all} href="/work/" data-rise>
             View all {projects.length} projects <ArrowUpRight size={24} aria-hidden="true" />
           </Link>
         </div>

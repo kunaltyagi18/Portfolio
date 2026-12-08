@@ -183,7 +183,7 @@
 }
 
 .card:is(:hover, :focus-visible) .border rect {
-  animation: border-shine 0.9s ease-out;
+  animation: border-shine 1.16s ease-out;
 }
 
 @keyframes border-shine {

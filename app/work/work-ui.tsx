@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import type { Project } from '../content';
-import { Brand, FilmImage } from '../portfolio-ui';
+import { Brand, CardFinish, FilmImage } from '../portfolio-ui';
 import styles from './work.module.css';
 
 export function WorkHeader({ archive = false }: { archive?: boolean }) {
@@ -20,7 +20,7 @@ export function WorkHeader({ archive = false }: { archive?: boolean }) {
 
 export function WorkCard({ project }: { project: Project }) {
   return (
-    <Link href={`/work/${project.slug}/`} className={styles.card}>
+    <Link href={`/work/${project.slug}/`} className={`${styles.card} motion-card`} data-rise>
       <span className={`image-frame ${styles.cardImage}`}>
         <FilmImage name={project.image} sizes="(max-width: 620px) 94vw, (max-width: 900px) 48vw, 34vw" />
       </span>
@@ -29,10 +29,11 @@ export function WorkCard({ project }: { project: Project }) {
           <strong>{project.title}</strong>
           <small>{project.type}</small>
         </span>
-        <span className="round-action round-outline">
+        <span className="round-action round-outline" data-motion-arrow>
           <ArrowUpRight size={20} aria-hidden="true" />
         </span>
       </span>
+      <CardFinish />
     </Link>
   );
 }

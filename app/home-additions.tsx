@@ -34,11 +34,11 @@ export function ProductionFAQ() {
       aria-labelledby="faq-heading"
     >
       <div className={`${styles.faqLayout} shell`}>
-        <div className="section-title">
+        <div className="section-title" data-entrance>
           <Eyebrow>Frequently asked questions</Eyebrow>
           <AnimatedTitle id="faq-heading" text={'Planning\nyour production'} />
         </div>
-        <div className={styles.questions} data-stagger>
+        <div className={styles.questions} data-stagger="compact">
           {faq.map(({ question, answer, enquiry }) => (
             <details
               name="production-faq"

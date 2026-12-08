@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import 'lenis/dist/lenis.css';
 import './globals.css';
+import './motion.css';
 
 export const metadata: Metadata = {
   title: 'Vinayak Vyas — Director, Creative Producer & Editor',

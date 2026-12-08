@@ -1,20 +1,20 @@
 import { ArrowUpRight } from 'lucide-react';
 import { credits, storyTrailer } from './content';
-import { AnimatedTitle, Eyebrow, FilmImage } from './portfolio-ui';
+import { AnimatedTitle, CardFinish, Eyebrow, FilmImage } from './portfolio-ui';
 import styles from './story-team.module.css';
 
 export function StoryTeam() {
   return (
     <section id="credits" className={styles.section} aria-labelledby="story-team-title">
       <div className={styles.inner}>
-        <header className={styles.header}>
+        <header className={styles.header} data-entrance>
           <Eyebrow>The STORY team</Eyebrow>
           <AnimatedTitle id="story-team-title" text={'Meet the collaborators\nbehind STORY'} />
         </header>
         <div className={styles.grid} data-stagger>
           {credits.map(({ name, role, image, alt }) => (
             <a
-              className={`${styles.card} credit-card`}
+              className={`${styles.card} credit-card motion-card`}
               href={storyTrailer}
               target="_blank"
               rel="noreferrer"
@@ -34,6 +34,7 @@ export function StoryTeam() {
               <svg className={styles.border} aria-hidden="true" focusable="false">
                 <rect x="1" y="1" pathLength="100" />
               </svg>
+              <CardFinish effect="shine" />
             </a>
           ))}
         </div>

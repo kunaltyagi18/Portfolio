@@ -13,7 +13,6 @@ import {
   Linkedin,
   MapPin,
   Menu,
-  MoveUpRight,
   Play,
   Sparkles,
   Video,
@@ -26,7 +25,6 @@ import {
   contactEmail,
   navigation,
   portfolio,
-  press,
   pressIssue,
   projects,
   screenings,
@@ -37,12 +35,14 @@ import { FeaturedCollections } from './featured-collections';
 import { FilmSpotlight } from './film-spotlight';
 import { HeroCameraPoster, HeroCameraStage } from './hero-camera';
 import { ProductionFAQ } from './home-additions';
+import { BrandCollaborations, LatestNews, ProductionTimeline } from './homepage-showcases';
 import { PortfolioDialog, type PortfolioModal } from './portfolio-dialog';
 import {
   ActionButton,
   ActionLink,
   AnimatedTitle,
   Brand,
+  CardFinish,
   Eyebrow,
   FilmImage,
   SectionTitle,
@@ -194,14 +194,14 @@ export function Studio() {
         <section id="about" className="section about light-surface">
           <div className="shell about-grid">
             <div className="about-art">
-              <figure className="image-frame about-main" data-image-reveal>
+              <figure className="image-frame about-main" data-image-reveal data-photo-parallax>
                 <FilmImage
                   name="film-production"
                   alt="A cinema camera on a lit soundstage"
                   sizes="(max-width: 767px) 78vw, 575px"
                 />
               </figure>
-              <figure className="image-frame about-inset" data-image-reveal>
+              <figure className="image-frame about-inset" data-image-reveal="side">
                 <FilmImage
                   name="portrait"
                   alt="Portrait of Vinayak Vyas"
@@ -214,17 +214,17 @@ export function Studio() {
                 <span>Creative director</span>
               </div>
             </div>
-            <div className="about-copy">
+            <div className="about-copy" data-entrance>
               <SectionTitle
                 label="About the filmmaker"
                 title={'From animation to\nfilmmaking and motion'}
               />
-              <p data-rise>
+              <p data-entrance-copy>
                 Vinayak Vyas began in animation and moved into filmmaking in
                 2017. His work spans short films, fashion and brand campaigns,
                 editing, and motion graphics.
               </p>
-              <div className="about-specialties" data-stagger>
+              <div className="about-specialties" data-stagger="compact">
                 <div data-rise>
                   <Clapperboard size={40} strokeWidth={1.35} />
                   <div>
@@ -260,13 +260,13 @@ export function Studio() {
 
         <section id="process" className="section light-surface">
           <div className="shell">
-            <div className="split-heading">
+            <div className="split-heading" data-entrance>
               <SectionTitle
                 label="Why work together"
                 title={'A filmmaker’s approach\nto visual storytelling'}
               />
-              <div data-rise>
-                <p>
+              <div>
+                <p data-entrance-copy>
                   From concept development and filming to the final edit,
                   Vinayak works across production and post to carry a film’s
                   creative direction through each stage.
@@ -275,13 +275,14 @@ export function Studio() {
                   type="button"
                   className="text-link"
                   onClick={showApproach}
+                  data-entrance-copy
                 >
                   See capabilities and process
                 </button>
               </div>
             </div>
             <div className="approach-grid section-body" id="services">
-              <div className="metrics" data-stagger>
+              <div className="metrics" data-stagger="compact">
                 <Metric
                   icon={Video}
                   number={2017}
@@ -305,7 +306,7 @@ export function Studio() {
                   sizes="(max-width: 767px) 75vw, 440px"
                 />
               </div>
-              <div className="metrics" data-stagger>
+              <div className="metrics" data-stagger="compact">
                 <Metric
                   icon={Film}
                   number={spaces.length}
@@ -334,31 +335,31 @@ export function Studio() {
             <span />
           </div>
           <div className="shell">
-            <div className="split-heading">
+            <div className="split-heading" data-entrance>
               <SectionTitle
                 label="Screenings & releases"
                 title={'Explore screenings\nand film releases'}
               />
-              <div data-rise>
-                <p>
+              <div>
+                <p data-entrance-copy>
                   Watch published work and find the official Viewing Room entry
                   for STORY.
                 </p>
-                <ActionButton onClick={showFilms}>View All Films</ActionButton>
+                <ActionButton onClick={showFilms} entrance>View All Films</ActionButton>
               </div>
             </div>
             <div className="three-grid section-body" data-stagger>
               {screenings.map((item) => (
                 <a
-                  className="release-card"
+                  className="release-card motion-card"
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
                   key={item.title}
                   data-rise
                 >
-                  <div className="image-frame release-image image-hover">
-                    <FilmImage name={item.image} />
+                  <div className="image-frame release-image">
+                    <FilmImage name={item.image} className="motion-zoom" />
                     <span className="round-action card-arrow">
                       <ArrowUpRight size={21} />
                     </span>
@@ -377,6 +378,7 @@ export function Studio() {
                       </li>
                     </ul>
                   </div>
+                  <CardFinish />
                 </a>
               ))}
             </div>
@@ -473,38 +475,10 @@ export function Studio() {
           </div>
         </section>
 
-        <section id="press" className="section light-surface">
-          <div className="shell">
-            <SectionTitle
-              label="Latest news"
-              title={'Read the stories\nbehind the work'}
-              center
-            />
-            <div className="three-grid section-body" data-stagger>
-              {press.map((item) => (
-                <a
-                  key={item.title}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="news-card image-frame image-hover"
-                  data-rise
-                >
-                  <FilmImage name={item.image} />
-                  <div className="news-caption">
-                    <h3>{item.title}</h3>
-                    <span>
-                      {item.action}
-                      <span className="round-action">
-                        <MoveUpRight size={15} />
-                      </span>
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
+        <BrandCollaborations />
+        <ProductionTimeline />
+
+        <LatestNews />
         <ProductionFAQ />
       </main>
 

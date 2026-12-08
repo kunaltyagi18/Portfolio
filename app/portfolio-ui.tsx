@@ -6,12 +6,18 @@ export function FilmImage({
   name,
   alt = '',
   sizes = '(max-width: 767px) 100vw, 33vw',
+  className,
 }: {
   name: string;
   alt?: string;
   sizes?: string;
+  className?: string;
 }) {
-  return <Image src={`/media/${name}.webp`} alt={alt} fill sizes={sizes} />;
+  return <Image src={`/media/${name}.webp`} alt={alt} fill sizes={sizes} className={className} />;
+}
+
+export function CardFinish({ effect = 'both' }: { effect?: 'both' | 'edge' | 'shine' }) {
+  return <span className="card-finish" data-finish={effect} aria-hidden="true" />;
 }
 
 export function Brand({ href = '#top' }: { href?: string }) {
@@ -91,11 +97,13 @@ export function ActionLink({
   children,
   external = false,
   ghost = false,
+  entrance = false,
 }: {
   href: string;
   children: ReactNode;
   external?: boolean;
   ghost?: boolean;
+  entrance?: boolean;
 }) {
   return (
     <a
@@ -103,6 +111,7 @@ export function ActionLink({
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noreferrer' : undefined}
+      data-entrance-copy={entrance ? '' : undefined}
     >
       <span>{children}</span>
       <ArrowUpRight size={19} aria-hidden="true" />
@@ -114,16 +123,19 @@ export function ActionButton({
   onClick,
   children,
   ghost = false,
+  entrance = false,
 }: {
   onClick: () => void;
   children: ReactNode;
   ghost?: boolean;
+  entrance?: boolean;
 }) {
   return (
     <button
       type="button"
       className={`action${ghost ? ' action-ghost' : ''}`}
       onClick={onClick}
+      data-entrance-copy={entrance ? '' : undefined}
     >
       <span>{children}</span>
       <ArrowUpRight size={19} aria-hidden="true" />

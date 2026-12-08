@@ -1,0 +1,650 @@
+.process {
+  padding-block: clamp(46px, 5.2vw, 83px);
+}
+
+.brands,
+.news {
+  background: radial-gradient(ellipse at 100% 100%, #2d070c, transparent 52%), #070505;
+  border-block: 1px solid #60212955;
+}
+
+.brands {
+  padding-block: clamp(32px, 3.3vw, 50px);
+}
+
+.brandBackdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.brandBackdrop::before,
+.brandBackdrop::after {
+  position: absolute;
+  inset-block: 0;
+  width: min(42%, 650px);
+  background-image: url('/media/film-spotlight-backdrop.webp');
+  background-repeat: no-repeat;
+  background-size: auto clamp(420px, 40vw, 630px);
+  mix-blend-mode: screen;
+  opacity: .68;
+  content: '';
+}
+
+.brandBackdrop::before {
+  inset-inline-start: 0;
+  background-position: left top;
+  mask-image: linear-gradient(to right, black 24%, transparent 97%);
+}
+
+.brandBackdrop::after {
+  inset-inline-end: 0;
+  background-position: right bottom;
+  mask-image: linear-gradient(to left, black 22%, transparent 98%);
+}
+
+.brandsHeading {
+  max-width: none;
+  text-align: center;
+}
+
+.brandsHeading h2 {
+  margin-top: 0;
+}
+
+.brandsHeading p {
+  color: #c5bbbb;
+}
+
+.brandRails {
+  position: relative;
+  margin-top: clamp(19px, 2.4vw, 30px);
+}
+
+.brandRail {
+  position: relative;
+  overflow: clip;
+}
+
+.brandRail::before,
+.brandRails::after,
+.newsRail::before,
+.newsRail::after {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  height: 1px;
+  background:
+    linear-gradient(90deg, transparent, #ff5b65b3, transparent) center / 28% 100% no-repeat,
+    linear-gradient(90deg, #ba313920, #95495388 12% 88%, #ba313920);
+  pointer-events: none;
+  content: '';
+}
+
+.brandRail::before,
+.brandRails::after {
+  animation: brand-divider-shine 13s linear infinite;
+}
+
+.brandRail::before {
+  top: 0;
+}
+
+.brandRail + .brandRail::before {
+  animation-delay: -4s;
+}
+
+.brandRails::after {
+  bottom: 0;
+  animation-delay: -8s;
+}
+
+@keyframes brand-divider-shine {
+  from { background-position: -45% center, center; }
+  to { background-position: 145% center, center; }
+}
+
+.brandTrack {
+  display: flex;
+  width: max-content;
+  animation: brand-scroll 38s linear infinite;
+}
+
+.brandRail + .brandRail .brandTrack {
+  animation-direction: reverse;
+  animation-delay: -9s;
+}
+
+.brandRails[data-paused='true'] .brandTrack,
+.brandRails[data-paused='true'] .brandRail::before,
+.brandRails[data-paused='true']::after {
+  animation-play-state: paused;
+}
+
+.brandGroup {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(155px, 28vw, 352px);
+}
+
+.brandGroup li {
+  border-inline-start: 1px solid #97505a52;
+}
+
+@keyframes brand-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (hover: hover) {
+  .brandRails:hover .brandTrack {
+    animation-play-state: paused;
+  }
+}
+
+.brandRails:has(a:focus-visible) .brandTrack,
+.brandRails:has(a:focus-visible) .brandGroup {
+  width: 100%;
+  animation: none;
+}
+
+.brandRails:has(a:focus-visible) .brandGroup {
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.brandRails:has(a:focus-visible) [data-repeat],
+.brandRails:has(a:focus-visible) .brandGroup[aria-hidden='true'] {
+  display: none;
+}
+
+.brandRail a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  min-height: 98px;
+  padding: 11px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c5bbbb;
+  transition: color .25s ease;
+}
+
+.brandRail a:focus-visible {
+  outline-offset: -3px;
+}
+
+.brandRail img {
+  width: min(170px, 85%);
+  height: 51px;
+  object-fit: contain;
+  opacity: .85;
+  transition: transform .3s ease, opacity .3s ease;
+}
+
+.brandArrow {
+  position: absolute;
+  inset: 11px 11px auto auto;
+  color: #e7646b;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+.brandRail a:is(:hover, :focus-visible) {
+  color: white;
+}
+
+.brandRail a:is(:hover, :focus-visible) img {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.brandRail a:is(:hover, :focus-visible) .brandArrow {
+  opacity: 1;
+  transform: none;
+}
+
+.brandToggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 10px auto 0;
+  border: 1px solid #b5545d7d;
+  border-radius: 50%;
+  color: #f5f4f4;
+}
+
+.brandToggle:hover {
+  border-color: var(--accent);
+}
+
+.news {
+  padding-block: clamp(38px, 4.4vw, 67px);
+}
+
+.news .brandBackdrop::before,
+.news .brandBackdrop::after {
+  --corner-height: clamp(420px, 40vw, 630px);
+  background-size: auto var(--corner-height);
+  mask-size: 100% 100%, 100% var(--corner-height);
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+
+.news .brandBackdrop::before {
+  mask-image:
+    linear-gradient(to right, black 24%, transparent 97%),
+    linear-gradient(to bottom, black 38%, transparent 96%);
+  mask-position: left top;
+}
+
+.news .brandBackdrop::after {
+  mask-image:
+    linear-gradient(to left, black 22%, transparent 98%),
+    linear-gradient(to top, black 38%, transparent 96%);
+  mask-position: right bottom;
+}
+
+.newsRail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(24px, 3vw, 42px);
+}
+
+.newsRail::before {
+  top: 0;
+  background-position: 27% center, center;
+}
+
+.newsRail::after {
+  bottom: 0;
+  background-position: 74% center, center;
+}
+
+.newsRail li + li {
+  border-inline-start: 1px solid #97505a52;
+}
+
+.newsStory {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 15px;
+  height: 100%;
+  padding: clamp(11px, 1.5vw, 22px);
+}
+
+.newsStory:focus-visible {
+  outline-offset: -3px;
+}
+
+.newsImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  background: #1c1014;
+}
+
+.newsMedia {
+  position: absolute;
+  inset: 0;
+  transition: transform .45s ease;
+}
+
+.newsImage img {
+  object-fit: cover;
+}
+
+.newsRail li:first-child img {
+  object-position: center 36%;
+}
+
+.newsRail li:last-child img {
+  object-position: 16% center;
+}
+
+.newsDetails,
+.newsAction {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.newsDetails {
+  min-width: 0;
+  flex-direction: column;
+}
+
+.newsDetails h3 {
+  font-size: clamp(14px, 1.3vw, 19px);
+  line-height: 1.45;
+}
+
+.newsAction {
+  align-items: center;
+  color: #dfced0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.newsArrow {
+  display: grid;
+  flex: none;
+  width: 33px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #b5545d9c;
+  border-radius: 50%;
+  color: white;
+  transition: border-color .25s ease, background-color .25s ease, transform .25s ease;
+}
+
+.newsStory:is(:hover, :focus-visible) .newsMedia {
+  transform: scale(1.045);
+}
+
+.newsStory:is(:hover, :focus-visible) .newsArrow {
+  transform: translate(2px, -2px);
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .newsRail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .newsRail li + li {
+    border-block-start: 1px solid #97505a52;
+    border-inline-start: 0;
+  }
+
+  .newsStory {
+    grid-template: auto / minmax(0, 32%) minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px 0;
+  }
+
+  .newsImage {
+    align-self: center;
+    aspect-ratio: 4 / 3;
+  }
+
+  .newsDetails h3,
+  .newsAction {
+    font-size: 13px;
+  }
+
+  .newsArrow {
+    width: 29px;
+  }
+}
+
+.stagePhoto img {
+  object-fit: cover;
+}
+
+.process {
+  border-top: 1px solid #00000013;
+}
+
+.process h2 {
+  text-wrap: balance;
+}
+
+.timeline {
+  --marker-size: 44px;
+  --marker-center: calc(var(--marker-size) / 2);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
+  margin-top: clamp(22px, 3.2vw, 42px);
+}
+
+.timeline::before,
+.timeline::after {
+  position: absolute;
+  z-index: -1;
+  inset: var(--marker-center) 0 auto 0;
+  height: 1px;
+  background: #d6c3c3;
+  content: '';
+}
+
+.timeline::after {
+  background: var(--accent);
+  transform: scaleX(var(--line-fill, 1));
+  transform-origin: left;
+}
+
+.stageMarker {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+  padding-right: 9px;
+  background: var(--paper);
+  color: #9a2027;
+}
+
+.stageMarker span {
+  display: grid;
+  width: var(--marker-size);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #9a20275e;
+  border-radius: 50%;
+  color: #9a2027;
+}
+
+.stageMarker small {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .06em;
+}
+
+.stagePhoto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: clip;
+  border-radius: 7px;
+  background: #1e1312;
+}
+
+.stageCopy h3 {
+  margin-top: 12px;
+  font-size: clamp(13px, 1.2vw, 16px);
+  line-height: 1.55;
+}
+
+.stageCopy p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .timeline > li:hover .stageMarker span {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: white;
+    box-shadow: 0 0 0 4px #c3242d17;
+  }
+
+  .timeline > li:hover .stageCopy h3 {
+    color: var(--accent);
+  }
+
+  .stagePhoto::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border: 1px solid var(--accent);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    content: '';
+  }
+
+  .timeline > li:hover .stagePhoto::before {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stageMarker span {
+    transition: background-color .3s ease, border-color .3s ease, color .3s ease, box-shadow .35s ease;
+  }
+
+  .stageCopy h3 {
+    transition: color .3s ease;
+  }
+
+  .stagePhoto img {
+    transition: transform .55s cubic-bezier(.22, .68, .31, 1);
+  }
+
+  .stagePhoto::before {
+    transition: opacity .3s ease;
+  }
+
+  .stagePhoto::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, #ffd9d633 50%, transparent 70%);
+    opacity: 0;
+    transform: translateX(-105%);
+    pointer-events: none;
+    content: '';
+  }
+
+  .timeline > li:hover .stagePhoto img {
+    transform: scale(1.045);
+  }
+
+  .timeline > li:hover .stagePhoto::after {
+    animation: stage-sheen 1.12s cubic-bezier(.23, .75, .36, 1);
+  }
+}
+
+@keyframes stage-sheen {
+  18% { opacity: .76; }
+  100% { opacity: 0; transform: translateX(105%); }
+}
+
+@media (max-width: 799px) {
+  .timeline {
+    --marker-size: 39px;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .timeline::before,
+  .timeline::after {
+    inset: 0 auto 0 var(--marker-center);
+    width: 1px;
+    height: auto;
+  }
+
+  .timeline::after {
+    transform: scaleY(var(--line-fill, 1));
+    transform-origin: top;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: var(--marker-size) minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .stageMarker {
+    flex-direction: column;
+    align-self: start;
+    margin-bottom: 0;
+    padding: 0 0 5px;
+    gap: 4px;
+  }
+
+  .stagePhoto {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 620px) {
+  .stagePhoto {
+    max-height: 135px;
+  }
+
+  .brandBackdrop::before,
+  .brandBackdrop::after {
+    background-size: auto 350px;
+    opacity: .56;
+  }
+
+  .news .brandBackdrop::before,
+  .news .brandBackdrop::after {
+    --corner-height: 350px;
+  }
+
+  .brandRail a {
+    min-height: 88px;
+    gap: 4px;
+  }
+
+  .brandRail img {
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsMedia,
+  .newsArrow {
+    transition: none;
+  }
+
+  .newsStory:is(:hover, :focus-visible) .newsMedia,
+  .newsStory:is(:hover, :focus-visible) .newsArrow {
+    transform: none;
+  }
+
+  .brandRail::before,
+  .brandRails::after {
+    animation: none;
+  }
+
+  .brandTrack,
+  .brandGroup {
+    width: 100%;
+    animation: none;
+  }
+
+  .brandGroup {
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .brandGroup[aria-hidden='true'],
+  .brandRail [data-repeat],
+  .brandToggle {
+    display: none;
+  }
+
+  .brandRail a,
+  .brandRail img,
+  .brandArrow {
+    transition: none;
+    animation: none;
+  }
+
+  .brandRail a:is(:hover, :focus-visible) img {
+    transform: none;
+  }
+}

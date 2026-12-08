@@ -3,7 +3,7 @@
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Copy, Mail } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { contactEmail } from './content';
-import { ActionLink, AnimatedTitle, Eyebrow, FilmImage } from './portfolio-ui';
+import { ActionLink, AnimatedTitle, CardFinish, Eyebrow, FilmImage } from './portfolio-ui';
 import styles from './contact.module.css';
 
 const briefMinimum = 15;
@@ -184,22 +184,23 @@ export function InquiryForm() {
 export function ContactSection() {
   return (
     <section className={styles.contact} aria-labelledby="contact-heading">
-      <div className={styles.intro}>
+      <div className={styles.intro} data-entrance>
         <div className="section-title">
           <Eyebrow>Get in touch</Eyebrow>
           <AnimatedTitle id="contact-heading" text={'Have a story\nin mind?'} />
         </div>
-        <p>Tell me what you’re making and where you need a hand, from the first concept to the final cut.</p>
-        <div className={styles.photo}>
+        <p data-entrance-copy>Tell me what you’re making and where you need a hand, from the first concept to the final cut.</p>
+        <div className={`${styles.photo} motion-card`} data-image-reveal="side">
           <FilmImage name="film-set" sizes="(max-width: 767px) 100vw, 44vw" />
           <a className={styles.email} href={`mailto:${contactEmail}`}>
             <span className={styles.emailIcon}><Mail size={21} aria-hidden="true" /></span>
             <span><strong>Email Vinayak</strong><span>{contactEmail}</span></span>
             <ArrowUpRight size={19} aria-hidden="true" />
           </a>
+          <CardFinish />
         </div>
       </div>
-      <div className={styles.panel}>
+      <div className={styles.panel} data-rise>
         <h3>Tell me about your project</h3>
         <InquiryForm />
       </div>

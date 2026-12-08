@@ -127,7 +127,7 @@
 }
 
 .card:is(:hover, :focus-visible) .picture::after {
-  animation: shine 0.85s ease-out;
+  animation: shine 1.12s ease-out;
 }
 
 @keyframes shine {
@@ -167,6 +167,68 @@
   font-size: clamp(14px, 1.08vw, 19px);
   line-height: 1.3;
   letter-spacing: -0.027em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card[data-spotlight-fold]:not(:focus-visible) {
+    --fold-angle: calc((1 - var(--spotlight-open)) * 86deg);
+    --fold-shade: calc((1 - var(--spotlight-open)) * .48);
+    --shell-edge: clamp(0%, (var(--spotlight-open) - .97) * 3333%, 100%);
+    --leaf-edge: color-mix(in srgb, var(--spotlight-red) calc(100% - var(--shell-edge)), transparent);
+    isolation: auto;
+    overflow: visible;
+    border-color: color-mix(in srgb, var(--spotlight-red) var(--shell-edge), transparent);
+    background: transparent;
+    box-shadow: none;
+    perspective: clamp(850px, 90vw, 1250px);
+    perspective-origin: 50% 57.4%;
+    transform: none !important;
+    transform-style: preserve-3d;
+    transition: none;
+    pointer-events: none;
+  }
+
+  .card[data-spotlight-fold]:not(:focus-visible) :is(.picture, .caption) {
+    position: relative;
+    backface-visibility: hidden;
+    pointer-events: auto;
+  }
+
+  .card[data-spotlight-fold]:not(:focus-visible) .picture {
+    border-radius: 999px 999px 0 0;
+    transform: rotateX(var(--fold-angle));
+    transform-origin: 50% 100%;
+  }
+
+  .card[data-spotlight-fold]:not(:focus-visible) .caption {
+    border-radius: 0 0 999px 999px;
+    transform: rotateX(calc(-1 * var(--fold-angle)));
+    transform-origin: 50% 0%;
+  }
+
+  .card[data-spotlight-fold]:not(:focus-visible) :is(.picture, .caption)::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border: 1px solid var(--leaf-edge);
+    border-radius: inherit;
+    pointer-events: none;
+    content: '';
+  }
+
+  .card[data-spotlight-fold]:not(:focus-visible) .picture::before {
+    border-bottom: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / var(--fold-shade)), transparent 76%);
+  }
+
+  .card[data-spotlight-fold]:not(:focus-visible) .caption::before {
+    border-top: 0;
+    background: linear-gradient(to bottom, rgb(0 0 0 / var(--fold-shade)), transparent 88%);
+  }
+
+  .card[data-spotlight-fold]:not(:focus-visible) > :global(.card-finish) {
+    visibility: hidden;
+  }
 }
 
 .explore {
