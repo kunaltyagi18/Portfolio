@@ -1845,8 +1845,23 @@ img {
     align-content: start;
     padding-block: clamp(88px, 11.5svh, 104px) 18px;
   }
-  .pin-spacer:has(> .hero) {
-    background: linear-gradient(90deg, #232323, #090607 48%, #290b0e);
+  .hero[data-camera-ready] {
+    overflow: visible;
+  }
+  .hero-camera-stage {
+    height: max(100%, 100lvh);
+    inset-block-end: auto;
+    clip-path: inset(0 0 var(--hero-stage-crop, 0px));
+    background: inherit;
+  }
+  .hero-camera-stage::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('/media/film-grain.png') repeat;
+    opacity: 0.17;
+    mix-blend-mode: screen;
+    content: '';
   }
 }
 

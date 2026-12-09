@@ -7,12 +7,13 @@ const clamp = gsap.utils.clamp(0, 1);
 const ease = gsap.parseEase('sine.inOut');
 const mix = gsap.utils.interpolate;
 
-function measure(hero: HTMLElement, poster: HTMLElement, copy: HTMLElement) {
+function measure(hero: HTMLElement, stage: HTMLElement, poster: HTMLElement, copy: HTMLElement) {
   const bounds = hero.getBoundingClientRect();
   const anchor = poster.getBoundingClientRect();
   const width = bounds.width;
-  const height = bounds.height;
-  const visibleHeight = Math.min(height, document.documentElement.clientHeight);
+  const heroHeight = bounds.height;
+  const height = stage.getBoundingClientRect().height;
+  const visibleHeight = Math.min(heroHeight, document.documentElement.clientHeight);
   const focalLength = Math.max(width * 0.66, visibleHeight * 0.965);
   const copyBottom = copy.getBoundingClientRect().bottom - bounds.top;
   const stacked = width < 768 && !(width > visibleHeight && visibleHeight <= 560);
@@ -21,6 +22,7 @@ function measure(hero: HTMLElement, poster: HTMLElement, copy: HTMLElement) {
   return {
     width,
     height,
+    heroHeight,
     copyBottom,
     openingZ: -focalLength / anchor.width,
     openingX: (anchor.left - bounds.left + anchor.width / 2) / width,
@@ -86,11 +88,12 @@ export function setupCameraDolly(hero: HTMLElement) {
 
   const images = Array.from(stage.querySelectorAll('img'));
   const playhead = { progress: 0 };
-  let layout = measure(hero, poster, copy);
+  let layout = measure(hero, stage, poster, copy);
   let path = cameraPath(layout.openingZ);
   let renderer: ReturnType<typeof createCameraRenderer> | undefined;
   let disposed = false;
   let previous = -1;
+  let stageCrop = 0;
 
   const draw = () => {
     const progress = clamp(playhead.progress);
@@ -111,12 +114,22 @@ export function setupCameraDolly(hero: HTMLElement) {
   };
 
   const resize = () => {
-    layout = measure(hero, poster, copy);
+    layout = measure(hero, stage, poster, copy);
     path = cameraPath(layout.openingZ);
     stage.style.setProperty('--hero-copy-bottom', `${layout.copyBottom}px`);
     renderer?.resize(layout.width, layout.height);
     previous = -1;
     draw();
+  };
+
+  const cropAtSectionEnd = (trigger: ScrollTrigger) => {
+    // On phones the camera fills the viewport during the pin. Reveal the
+    // marquee as it reaches the compact hero, even while the scrub settles.
+    const remaining = Math.max(0, trigger.end - trigger.scroll());
+    const crop = Math.max(0, layout.height - layout.heroHeight - remaining);
+    if (crop === stageCrop) return;
+    stageCrop = crop;
+    stage.style.setProperty('--hero-stage-crop', `${crop}px`);
   };
 
   const timeline = gsap.timeline({ onUpdate: draw }).to(playhead, {
@@ -131,7 +144,11 @@ export function setupCameraDolly(hero: HTMLElement) {
     end: () => `+=${Math.round(gsap.utils.clamp(920, 1620, innerHeight * 1.75))}`,
     pin: true,
     scrub: 0.42,
-    onRefresh: resize,
+    onUpdate: cropAtSectionEnd,
+    onRefresh(trigger) {
+      resize();
+      cropAtSectionEnd(trigger);
+    },
   });
 
   // The browser may resolve a deep link before ScrollTrigger inserts the pin spacing.
@@ -149,6 +166,7 @@ export function setupCameraDolly(hero: HTMLElement) {
     cancelAnimationFrame(anchorFrame);
     canvas.removeEventListener('webglcontextlost', onContextLost);
     hero.removeAttribute('data-camera-ready');
+    stage.style.removeProperty('--hero-stage-crop');
     pin.kill();
     timeline.kill();
     renderer?.dispose();
@@ -169,6 +187,7 @@ export function setupCameraDolly(hero: HTMLElement) {
       renderer = createCameraRenderer(canvas, gl, images);
       if (!renderer) throw new Error('Could not initialize the camera renderer');
       resize();
+      cropAtSectionEnd(pin);
       hero.setAttribute('data-camera-ready', '');
     })
     .catch(() => {
