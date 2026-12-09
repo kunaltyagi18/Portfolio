@@ -1,9 +1,9 @@
 'use client';
 
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Copy, Mail } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { contactEmail } from './content';
-import { ActionLink, AnimatedTitle, CardFinish, Eyebrow, FilmImage } from './portfolio-ui';
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail } from 'lucide-react';
+import { useId, useState, type FormEvent } from 'react';
+import { contactEmail, contactWhatsApp } from './content';
+import { AnimatedTitle, CardFinish, Eyebrow, FilmImage } from './portfolio-ui';
 import styles from './contact.module.css';
 
 const briefMinimum = 15;
@@ -35,14 +35,6 @@ export function InquiryForm() {
   const id = useId();
   const [details, setDetails] = useState<Inquiry>({ name: '', email: '', type: '', brief: '' });
   const [errors, setErrors] = useState<Errors>({});
-  const [draft, setDraft] = useState('');
-  const [copyStatus, setCopyStatus] = useState('');
-  const draftHeading = useRef<HTMLHeadingElement>(null);
-  const draftField = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => {
-    if (draft) draftHeading.current?.focus();
-  }, [draft]);
 
   const fieldProps = (field: RequiredField) => ({
     id: `${id}-${field}`,
@@ -70,7 +62,7 @@ export function InquiryForm() {
     <span id={`${id}-${field}-error`} className={styles.error}>{errors[field]}</span>
   );
 
-  function prepareInquiry(event: FormEvent<HTMLFormElement>) {
+  function openWhatsApp(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -92,52 +84,21 @@ export function InquiryForm() {
       return;
     }
 
-    setCopyStatus('');
-    setDraft(`Name: ${values.name}\nEmail: ${values.email}${values.type ? `\nProject type: ${values.type}` : ''}\n\n${values.brief}`);
-  }
-
-  async function copyDraft() {
-    try {
-      await navigator.clipboard.writeText(draft);
-      setCopyStatus('Draft copied.');
-    } catch {
-      draftField.current?.focus();
-      draftField.current?.select();
-      setCopyStatus('Draft selected. Use your device’s Copy command.');
-    }
-  }
-
-  if (draft) {
-    return (
-      <div className={styles.result}>
-        <h4 ref={draftHeading} tabIndex={-1} className={styles.resultTitle}>
-          <Check size={19} aria-hidden="true" /> Your draft is ready
-        </h4>
-        <label className={styles.field}>
-          Email draft
-          <textarea rows={6} ref={draftField} value={draft} readOnly />
-        </label>
-        <div className={styles.actions}>
-          <ActionLink href={`mailto:${contactEmail}?subject=Project%20inquiry&body=${encodeURIComponent(draft)}`}>
-            Open email draft
-          </ActionLink>
-          <button type="button" className="action action-ghost" onClick={copyDraft}>
-            Copy draft <Copy size={16} aria-hidden="true" />
-          </button>
-          <button type="button" className={styles.edit} onClick={() => {
-            setDraft('');
-            requestAnimationFrame(() => document.getElementById(`${id}-name`)?.focus());
-          }}>
-            Edit details
-          </button>
-        </div>
-        <div role="status" className={styles.help}>{copyStatus}</div>
-      </div>
-    );
+    const chat = new URL(contactWhatsApp);
+    const message = [
+      'Project inquiry',
+      `Name: ${values.name}`,
+      `Email: ${values.email}`,
+      ...(values.type ? [`Project type: ${values.type}`] : []),
+      '',
+      values.brief,
+    ].join('\n');
+    chat.searchParams.set('text', message);
+    window.location.assign(chat.href);
   }
 
   return (
-    <form className={styles.form} onSubmit={prepareInquiry} noValidate>
+    <form className={styles.form} onSubmit={openWhatsApp} noValidate>
       <div className={styles.row}>
         <div className={styles.field}>
           <label htmlFor={`${id}-name`}>Your name</label>
@@ -173,9 +134,9 @@ export function InquiryForm() {
 
       <div className={styles.submit}>
         <button type="submit" className="action">
-          Prepare inquiry <ArrowRight size={18} aria-hidden="true" />
+          Continue to WhatsApp <ArrowRight size={18} aria-hidden="true" />
         </button>
-        <span className={styles.help}>We’ll prepare a draft for your email app.</span>
+        <span className={styles.help}>Review the message in WhatsApp and tap Send.</span>
       </div>
     </form>
   );

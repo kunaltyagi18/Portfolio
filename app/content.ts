@@ -7,6 +7,7 @@ export const navigation = [
 ] as const;
 
 export const contactEmail = 'vyas.vinayak89@gmail.com';
+export const contactWhatsApp = 'https://wa.me/919876219735';
 export const cinehub =
   'https://www.cinehubkorea.com/bbs/board.php?bo_table=bbs01&wr_id=3107';
 export const storyTrailer = 'https://vimeo.com/537185635';

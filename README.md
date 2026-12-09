@@ -21,7 +21,7 @@ Open [http://127.0.0.1:3000/](http://127.0.0.1:3000/). The work archive is at `/
 npm run build
 ```
 
-The build checks TypeScript and writes the static site to `out/`. Deploy that directory to a static host that serves directory `index.html` files. The contact form validates inquiries in the browser and prepares an email draft. The site requires no server credentials or environment variables.
+The build checks TypeScript and writes the static site to `out/`. Deploy that directory to a static host that serves directory `index.html` files. The contact form validates inquiries in the browser and opens the WhatsApp chat configured in `app/content.ts` with a prefilled message. Visitors send the message from WhatsApp. The site requires no server credentials or environment variables.
 
 ## Update the portfolio
 
