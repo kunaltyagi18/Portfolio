@@ -19,14 +19,13 @@ precision highp float;
 in vec2 screenUv;
 out vec4 color;
 uniform sampler2D uCameraBody;
-uniform sampler2D uBarrel;
 uniform sampler2D uIris;
 uniform sampler2D uStudio;
 uniform vec4 uCamera;
 uniform vec4 uProjection;
 uniform vec2 uLean;
-uniform vec4 uPlanes[4];
-uniform vec4 uOpenings[3];
+uniform vec4 uPlanes[3];
+uniform vec4 uOpenings[2];
 
 const float imageAspect = 1672.0 / 941.0;
 const vec2 imageRatio = vec2(1.0, imageAspect);
@@ -42,7 +41,7 @@ float imageEdge(vec2 uv) {
 }
 
 vec3 room(vec2 ray) {
-  vec4 plane = uPlanes[3];
+  vec4 plane = uPlanes[2];
   float distance = plane.z - uCamera.z;
   vec2 uv = project(plane, ray, distance);
 
@@ -55,19 +54,18 @@ vec3 room(vec2 ray) {
   return texture(uStudio, uv).rgb * imageEdge(uv);
 }
 
-vec4 opticalSurface(sampler2D image, vec4 plane, vec4 opening, vec2 ray, bool iris) {
+vec4 irisSurface(vec2 ray) {
+  vec4 plane = uPlanes[1];
+  vec4 opening = uOpenings[1];
   float distance = plane.z - uCamera.z;
   if (distance <= 0.0001) return vec4(0.0);
 
   vec2 uv = project(plane, ray, distance);
   vec2 fromAxis = (uv - opening.xy) / opening.zw;
-  float apertureRadius = length(fromAxis);
-  if (iris) {
-    // Follow the photographed diaphragm's five faceted blades.
-    float angle = atan(fromAxis.y, fromAxis.x);
-    float bladeAngle = mod(angle + 0.52, 1.256637) - 0.628319;
-    apertureRadius *= cos(bladeAngle) / 0.951057;
-  }
+  // Follow the photographed diaphragm's five faceted blades.
+  float angle = atan(fromAxis.y, fromAxis.x);
+  float bladeAngle = mod(angle + 0.52, 1.256637) - 0.628319;
+  float apertureRadius = length(fromAxis) * cos(bladeAngle) / 0.951057;
 
   float openingSize = plane.w * opening.z / distance;
   float transmission = smoothstep(0.085, 0.173, openingSize);
@@ -76,8 +74,10 @@ vec4 opticalSurface(sampler2D image, vec4 plane, vec4 opening, vec2 ray, bool ir
 
   // Give the glass a shallow curvature around the common optical axis.
   uv += (uv - opening.xy) * (0.018 * min(dot(fromAxis, fromAxis), 5.0)) * transmission;
-  float opacity = (1.0 - aperture) * imageEdge(uv);
-  return vec4(texture(image, uv).rgb * opacity, opacity);
+  vec2 border = min(uv, 1.0 - uv);
+  float feather = smoothstep(0.0, 0.11, min(border.x, border.y));
+  float opacity = 1.0 - aperture;
+  return vec4(texture(uIris, uv).rgb * feather * opacity, opacity);
 }
 
 void main() {
@@ -105,8 +105,7 @@ void main() {
   }
 
   // Trace from the nearest surface to the set. Opaque metal stops the ray before it samples deeper textures.
-  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uBarrel, uPlanes[1], uOpenings[1], ray, false);
-  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uIris, uPlanes[2], uOpenings[2], ray, true);
+  if (scene.a < 0.999) scene += (1.0 - scene.a) * irisSurface(ray);
   if (scene.a < 0.999) scene.rgb += (1.0 - scene.a) * room(ray);
   color = vec4(scene.rgb * coverage, coverage);
 }
@@ -115,15 +114,13 @@ void main() {
 // The opening contours are measured against the supplied photographs, in image UV coordinates.
 const openings = [
   [637 / 1501, 599 / 1048, 107 / 1501, 104 / 1048],
-  [0.547, 0.495, 0.096, 0.155],
   [0.597, 0.548, 0.033, 0.057],
 ] as const;
 
 // Each layer has its own metric depth and width. Its registration point sits behind the previous opening.
 const surfaces = [
   { z: 0, width: 1, registration: [0.5, 0.5] },
-  { z: 0.065, width: 0.48, registration: [0.517, 0.472] },
-  { z: 0.178, width: 0.225, registration: [0.5082, 0.4848] },
+  { z: 0.145, width: 0.29, registration: [0.47845, 0.460875] },
   { z: 0.335, width: 0.40, registration: [0.477, 0.539] },
 ] as const;
 
@@ -190,7 +187,7 @@ export function createCameraRenderer(
     gl.useProgram(program);
     gl.uniform4fv(gl.getUniformLocation(program, 'uPlanes[0]'), planes);
     gl.uniform4fv(gl.getUniformLocation(program, 'uOpenings[0]'), openings.flat());
-    const samplers = ['uCameraBody', 'uBarrel', 'uIris', 'uStudio'];
+    const samplers = ['uCameraBody', 'uIris', 'uStudio'];
     images.forEach((image, index) => {
       const texture = gl.createTexture();
       if (!texture) throw new Error('Could not allocate a hero texture');
