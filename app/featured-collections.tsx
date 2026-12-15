@@ -66,7 +66,7 @@ export function FeaturedCollections({ onOpenCollection }: {
             <Link href={`/work/${project.slug}/`} className={`${styles.card} ${styles.project} motion-card`} key={project.slug} data-rise>
               <span className={styles.thumbnail}>
                 <FilmImage name={project.image} sizes={imageSizes} />
-                {(project.trailer || project.href) && (
+                {(project.trailer || project.href || project.reels?.length) && (
                   <span className={styles.play}><Play size={16} fill="currentColor" aria-hidden="true" /></span>
                 )}
               </span>

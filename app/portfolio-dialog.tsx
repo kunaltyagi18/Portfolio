@@ -6,6 +6,7 @@ import { InquiryForm } from './contact';
 import { process, projects, services } from './content';
 import { ActionLink, Eyebrow, FilmImage } from './portfolio-ui';
 import { ProjectGallery, ProjectPoster } from './project-content';
+import { ProjectReels } from './project-reels';
 
 export type PortfolioModal =
   | { kind: 'project'; index: number }
@@ -70,6 +71,7 @@ export function PortfolioDialog({
                   </ActionLink>
                 </div>
               )}
+              {project.reels?.length ? <ProjectReels key={project.slug} reels={project.reels} /> : null}
               <ProjectGallery gallery={project.gallery} />
               <div className="dialog-controls">
                 <button

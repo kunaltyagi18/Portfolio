@@ -6,6 +6,7 @@ import { projects } from '../../content';
 import { PageEntrances } from '../../page-entrances';
 import { ActionLink, Eyebrow } from '../../portfolio-ui';
 import { ProjectGallery, ProjectPoster } from '../../project-content';
+import { ProjectReels } from '../../project-reels';
 import { WorkHeader } from '../work-ui';
 import styles from '../work.module.css';
 
@@ -43,6 +44,7 @@ export default async function ProjectPage({ params }: Props) {
             <ActionLink href={project.href} external entrance>{project.sourceLabel ?? 'Watch on Vimeo'}</ActionLink>
           )}
         </header>
+        {project.reels?.length ? <ProjectReels key={project.slug} reels={project.reels} /> : null}
         <div className={styles.projectMedia} data-image-reveal="side">
           <ProjectPoster project={project} />
         </div>

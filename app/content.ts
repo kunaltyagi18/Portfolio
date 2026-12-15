@@ -24,14 +24,14 @@ export const spaces = [
     image: 'film-direction',
     alt: 'A figure in profile lit by red and amber light',
     text: 'Short films, music videos and branded films, from STORY to Azar.',
-    projects: [0, 2, 5],
+    projects: [0, 2, 5, 6],
   },
   {
     title: 'Creative direction',
     image: 'film-production',
     alt: 'A cinema camera on a tungsten-lit soundstage',
     text: 'Concepts and visual worlds for fashion films and campaigns.',
-    projects: [1, 3, 6],
+    projects: [1, 3],
   },
   {
     title: 'Editing & motion',
@@ -56,6 +56,7 @@ export type Project = {
   sourceLabel?: string;
   collection?: ProjectCollection;
   gallery?: readonly { image: string; alt: string }[];
+  reels?: readonly { title: string; source: string; poster: string }[];
 };
 
 const bharatFilm = {
@@ -225,8 +226,14 @@ export const projects: Project[] = [
     type: 'AI-generated · Social video and static ads',
     image: 'archive-ai-gold',
     alt: 'A gold makeup look from the AI-generated beauty portfolio',
-    text: 'AI-generated beauty work includes Laneige and Clinique social clips alongside fragrance imagery for YSL and Arcelia.',
+    text: 'Four AI-generated reels explore beauty, fashion and cinematic storytelling. Selected stills include work for Laneige, Clinique, YSL and Arcelia.',
     collection: 'AI projects',
+    reels: [
+      { title: 'Butterfly Runway', source: '/media/ai-beauty-reels/butterfly-runway.mp4', poster: 'ai-beauty-reels/butterfly-runway' },
+      { title: 'After Dark', source: '/media/ai-beauty-reels/after-dark.mp4', poster: 'ai-beauty-reels/after-dark' },
+      { title: 'Shopping Spree', source: '/media/ai-beauty-reels/shopping-spree.mp4', poster: 'ai-beauty-reels/shopping-spree' },
+      { title: 'Pastel Café', source: '/media/ai-beauty-reels/pastel-cafe.mp4', poster: 'ai-beauty-reels/pastel-cafe' },
+    ],
     gallery: [
       { image: 'archive-ai-laneige', alt: 'Laneige product in an AI-generated outdoor scene' },
       { image: 'archive-ai-clinique', alt: 'A Clinique product frame from an AI-generated social video' },
