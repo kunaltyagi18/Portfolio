@@ -23,9 +23,7 @@ export function CardFinish({ effect = 'both' }: { effect?: 'both' | 'edge' | 'sh
 export function Brand({ href = '#top' }: { href?: string }) {
   return (
     <a href={href} className="brand" aria-label="Vinayak Vyas home">
-      <span className="brand-mark" aria-hidden="true">
-        V.
-      </span>
+      <Image src="/media/crimson-filmstrip-v.webp" alt="" width={50} height={50} className="brand-mark" loading="eager" />
       <span>
         Vinayak Vyas<span className="brand-dot">.</span>
       </span>

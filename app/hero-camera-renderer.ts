@@ -20,14 +20,13 @@ in vec2 screenUv;
 out vec4 color;
 uniform sampler2D uCameraBody;
 uniform sampler2D uBarrel;
-uniform sampler2D uGlass;
 uniform sampler2D uIris;
 uniform sampler2D uStudio;
 uniform vec4 uCamera;
 uniform vec4 uProjection;
 uniform vec2 uLean;
-uniform vec4 uPlanes[5];
-uniform vec4 uOpenings[4];
+uniform vec4 uPlanes[4];
+uniform vec4 uOpenings[3];
 
 const float imageAspect = 1672.0 / 941.0;
 const vec2 imageRatio = vec2(1.0, imageAspect);
@@ -43,7 +42,7 @@ float imageEdge(vec2 uv) {
 }
 
 vec3 room(vec2 ray) {
-  vec4 plane = uPlanes[4];
+  vec4 plane = uPlanes[3];
   float distance = plane.z - uCamera.z;
   vec2 uv = project(plane, ray, distance);
 
@@ -107,8 +106,7 @@ void main() {
 
   // Trace from the nearest surface to the set. Opaque metal stops the ray before it samples deeper textures.
   if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uBarrel, uPlanes[1], uOpenings[1], ray, false);
-  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uGlass, uPlanes[2], uOpenings[2], ray, false);
-  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uIris, uPlanes[3], uOpenings[3], ray, true);
+  if (scene.a < 0.999) scene += (1.0 - scene.a) * opticalSurface(uIris, uPlanes[2], uOpenings[2], ray, true);
   if (scene.a < 0.999) scene.rgb += (1.0 - scene.a) * room(ray);
   color = vec4(scene.rgb * coverage, coverage);
 }
@@ -118,7 +116,6 @@ void main() {
 const openings = [
   [637 / 1501, 599 / 1048, 107 / 1501, 104 / 1048],
   [0.547, 0.495, 0.096, 0.155],
-  [0.55, 0.527, 0.105, 0.17],
   [0.597, 0.548, 0.033, 0.057],
 ] as const;
 
@@ -126,8 +123,7 @@ const openings = [
 const surfaces = [
   { z: 0, width: 1, registration: [0.5, 0.5] },
   { z: 0.065, width: 0.48, registration: [0.517, 0.472] },
-  { z: 0.132, width: 0.33, registration: [0.514, 0.503] },
-  { z: 0.178, width: 0.225, registration: [0.561, 0.52] },
+  { z: 0.178, width: 0.225, registration: [0.5082, 0.4848] },
   { z: 0.335, width: 0.40, registration: [0.477, 0.539] },
 ] as const;
 
@@ -194,7 +190,7 @@ export function createCameraRenderer(
     gl.useProgram(program);
     gl.uniform4fv(gl.getUniformLocation(program, 'uPlanes[0]'), planes);
     gl.uniform4fv(gl.getUniformLocation(program, 'uOpenings[0]'), openings.flat());
-    const samplers = ['uCameraBody', 'uBarrel', 'uGlass', 'uIris', 'uStudio'];
+    const samplers = ['uCameraBody', 'uBarrel', 'uIris', 'uStudio'];
     images.forEach((image, index) => {
       const texture = gl.createTexture();
       if (!texture) throw new Error('Could not allocate a hero texture');

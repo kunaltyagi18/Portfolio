@@ -34,17 +34,16 @@ function measure(hero: HTMLElement, stage: HTMLElement, poster: HTMLElement, cop
 }
 
 function cameraPath(openingZ: number): Station[] {
-  const [front, barrel, glass, iris] = opticalAxis;
+  const [front, barrel, iris] = opticalAxis;
   return [
     [0, 0, 0, openingZ],
     [0.16, front[0] * 0.32, front[1] * 0.34, openingZ * 0.63],
     [0.33, front[0] * 0.85, front[1] * 0.93, -0.255],
     [0.46, ...front, -0.092],
-    [0.56, ...front, 0.003],
-    [0.65, ...barrel, 0.071],
-    [0.73, ...glass, 0.145],
-    [0.81, ...iris, 0.175],
-    [0.89, ...iris, 0.195],
+    [0.53, ...front, 0.003],
+    [0.61, ...barrel, 0.071],
+    [0.77, ...iris, 0.175],
+    [0.87, ...iris, 0.195],
     [1, iris[0] + 0.004, iris[1] + 0.004, 0.219],
   ];
 }
@@ -141,7 +140,7 @@ export function setupCameraDolly(hero: HTMLElement) {
     animation: timeline,
     trigger: hero,
     start: 'top top',
-    end: () => `+=${Math.round(gsap.utils.clamp(920, 1620, innerHeight * 1.75))}`,
+    end: () => `+=${Math.round(gsap.utils.clamp(680, 1220, innerHeight * 1.3))}`,
     pin: true,
     scrub: 0.42,
     onUpdate: cropAtSectionEnd,
@@ -180,7 +179,7 @@ export function setupCameraDolly(hero: HTMLElement) {
   }
 
   canvas.addEventListener('webglcontextlost', onContextLost);
-  // Keep the opening poster visible until all five textures are decoded and the first frame has drawn.
+  // Keep the opening poster visible until the textures are decoded and the first frame has drawn.
   Promise.all([poster, ...images].map((image) => image.decode()))
     .then(() => {
       if (disposed) return;
