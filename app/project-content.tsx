@@ -1,8 +1,13 @@
 import { Play } from 'lucide-react';
 import type { Project } from './content';
 import { CardFinish, FilmImage } from './portfolio-ui';
+import { ProjectVideo } from './project-video';
 
 export function ProjectPoster({ project }: { project: Project }) {
+  if (project.video) {
+    return <ProjectVideo key={project.slug} title={project.title} video={project.video} poster={project.image} />;
+  }
+
   const video = project.trailer ?? project.href;
   const sizes = '(max-width: 680px) 90vw, 740px';
 

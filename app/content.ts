@@ -31,14 +31,14 @@ export const spaces = [
     image: 'film-production',
     alt: 'A cinema camera on a tungsten-lit soundstage',
     text: 'Concepts and visual worlds for fashion films and campaigns.',
-    projects: [1, 3],
+    projects: [1, 3, 17],
   },
   {
     title: 'Editing & motion',
     image: 'film-post',
     alt: 'An editing suite with a glowing blue monitor',
     text: 'Editing and motion graphics for brand films and digital work.',
-    projects: [4, 2],
+    projects: [4, 2, 16],
   },
 ];
 
@@ -53,6 +53,7 @@ export type Project = {
   text: string;
   href?: string;
   trailer?: string;
+  video?: { source: string; orientation: 'portrait' | 'landscape' };
   sourceLabel?: string;
   collection?: ProjectCollection;
   gallery?: readonly { image: string; alt: string }[];
@@ -249,6 +250,24 @@ export const projects: Project[] = [
     alt: 'A presenter in the Bengali-language AI informational video',
     text: 'A Bengali-language explainer from Vinayak’s AI-generated content portfolio.',
     collection: 'AI projects',
+  },
+  {
+    slug: 'max-factor-priyanka-chopra',
+    title: 'Max Factor × Priyanka Chopra Jonas',
+    type: 'Brand reel · Editing',
+    image: 'max-factor-priyanka-chopra',
+    alt: 'Priyanka Chopra Jonas holding an SSBeauty microphone on the Max Factor set',
+    text: 'A beauty reel edited by Vinayak Vyas, featuring Priyanka Chopra Jonas presenting her Max Factor collection for SSBeauty and Shoppers Stop.',
+    video: { source: '/media/max-factor-priyanka-chopra.mp4', orientation: 'portrait' },
+  },
+  {
+    slug: 'azar-jannat-zubair',
+    title: 'Azar × Jannat Zubair',
+    type: 'Influencer campaign · Creative direction',
+    image: 'azar-jannat-zubair',
+    alt: 'Jannat Zubair smiling in the Azar campaign',
+    text: 'An influencer video for Azar featuring Jannat Zubair, with creative direction by Vinayak Vyas.',
+    video: { source: '/media/azar-jannat-zubair.mp4', orientation: 'landscape' },
   },
 ];
 

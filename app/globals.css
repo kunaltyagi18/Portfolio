@@ -1859,6 +1859,12 @@ img {
   }
 }
 
+@media (max-width: 767px) and (min-height: 741px) and (orientation: portrait) {
+  .hero-visual picture {
+    top: calc(50% + clamp(12px, 2svh, 18px));
+  }
+}
+
 @media (max-width: 767px) and (max-height: 740px) {
   .hero {
     padding-bottom: 12px;

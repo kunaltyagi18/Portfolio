@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </header>
         {project.reels?.length ? <ProjectReels key={project.slug} reels={project.reels} /> : null}
-        <div className={styles.projectMedia} data-image-reveal="side">
+        <div className={project.video ? undefined : styles.projectMedia} data-image-reveal="side">
           <ProjectPoster project={project} />
         </div>
         <ProjectGallery gallery={project.gallery} />

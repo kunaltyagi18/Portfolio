@@ -59,11 +59,12 @@ export function PortfolioDialog({
         </button>
         {project && current?.kind === 'project' && (
           <>
-            <ProjectPoster project={project} />
-            <div className="dialog-copy">
+            {!project.video && <ProjectPoster project={project} />}
+            <div className={project.video ? 'dialog-copy dialog-section' : 'dialog-copy'}>
               <Eyebrow>{project.type}</Eyebrow>
               <h2 id="dialog-title">{project.title}</h2>
               <p>{project.text}</p>
+              {project.video && <ProjectPoster project={project} />}
               {project.href && (
                 <div className="dialog-actions">
                   <ActionLink href={project.href} external>
